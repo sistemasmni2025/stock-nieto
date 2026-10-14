@@ -19,6 +19,8 @@ No es réplica del panel viejo: **todas** sus funciones se conservan, pero reorg
 
 ## 2. Reglas del proyecto
 
+- **REGLA DE ORO: producción solo lectura.** Nada se crea, modifica ni elimina en la BD de producción ni en servidores productivos. Solo consultas `SELECT`. El backend verifica al arrancar que el usuario de lectura no tenga privilegios de escritura y se niega a iniciar si los tiene. Fase actual = pura consulta; cotizador y venta vendrán después (se decidirá entonces cómo escribir).
+
 - **Nieto 360°** (`C:\Users\SISTEMAS\Claude\Existencias`) es solo lectura. Se copian archivos a este proyecto y se modifican las copias.
 - **Trabajo local primero**; despliegue solo cuando todo esté probado.
 - Fuente de verdad de la lógica: código GeneXus en `Existencias/Capturas_Genexus/Existencias.txt` (panel `ExistenciasGenerales` ≈ línea 9515, `NuevaVC` ≈ 17073, `CalcularPrecios` ≈ 2477, `ExportarTodoExcel` ≈ 4664) y el análisis `ANALISIS_EXISTENCIAS_GENERALES.md`.
@@ -108,5 +110,5 @@ Paginación: 50 por página con "Cargar más" (el viejo usaba 20 × 661 páginas
 - Comparativo lado a lado con el panel viejo para 10 artículos (existencias y precios iguales).
 - Visual: revisión con capturas en escritorio; responsivo en fase 2.
 
-## 9. Pendiente de decidir
-- Lectura en local: **BD de producción con usuario solo lectura** (en vivo; recomendado) vs espejo local (copia diaria de las 13:00). El espejo local no tiene `ventascaidas` ni `mllnt.productosinvmich`.
+## 9. Decisiones
+- Lectura en local: **BD de producción con usuario solo lectura** (aprobado 2026-10-13). Ventas caídas en local se guardan en `stock_nieto_local.ventascaidas`. Escribir en `ventascaidas` de producción queda para cuando se despliegue y el usuario lo autorice explícitamente.
