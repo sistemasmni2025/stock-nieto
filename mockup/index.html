@@ -1,0 +1,574 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stock Nieto — maqueta</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Saira:wght@400;500;600;700;800&family=Saira+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<style>
+:root{
+  --red:#E32323; --red-dk:#C21717; --blue:#005C96; --blue-dk:#004A7A; --blue-xdk:#003759; --blue-tint:#E6F0F7;
+  --bg:#F3F5F8; --surface:#FFFFFF; --ink:#13202B; --muted:#5D6B78; --line:#DDE3EA;
+  --ok:#14874E; --ok-bg:#E3F4EB; --warn:#B5730F; --warn-bg:#FCF1DE; --none:#8C97A2; --bad-bg:#FCE7E7;
+  --r-sm:6px; --r-md:10px; --r-lg:14px;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.45 Saira,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+svg.lucide{width:18px;height:18px;stroke-width:2}
+
+/* header */
+.top{background:var(--surface);border-bottom:3px solid var(--red)}
+.top-in{max-width:1440px;margin:0 auto;display:flex;align-items:center;gap:18px;padding:10px 28px}
+.top img{height:46px;display:block}
+.prod{border-left:1px solid var(--line);padding-left:16px;line-height:1.1}
+.prod b{display:block;font:800 19px Saira;color:var(--blue);letter-spacing:-.01em}
+.prod span{font-size:12.5px;color:var(--muted)}
+.top .sp{flex:1}
+.sync{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--muted);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 10px;white-space:nowrap}
+.sync svg.lucide{width:15px;height:15px;color:#10B981}
+.sync b{color:var(--blue);font-weight:800}
+.views{display:flex;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:3px}
+.views button{display:flex;align-items:center;gap:6px;border:0;background:transparent;padding:7px 14px;border-radius:7px;font-weight:700;font-size:14px;color:var(--muted)}
+.views button[aria-pressed=true]{background:var(--blue);color:#fff}
+.views svg.lucide{width:16px;height:16px}
+
+/* hero search */
+.hero{background:var(--blue);color:#fff;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-60px;top:-40px;bottom:-40px;width:340px;background:var(--blue-dk);transform:skewX(-24deg)}
+.hero::before{content:"";position:absolute;right:300px;top:-40px;bottom:-40px;width:26px;background:var(--red);transform:skewX(-24deg);z-index:1}
+.hero-in{position:relative;z-index:2;max-width:1440px;margin:0 auto;padding:22px 28px 56px}
+.ctx{font-size:14px;color:#CFE2F0;display:flex;flex-wrap:wrap;align-items:center;gap:18px;margin-bottom:16px}
+.ctx label{display:flex;align-items:center;gap:8px}
+.ctx select{appearance:none;background:rgba(255,255,255,.12) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='white' stroke-width='1.6' fill='none'/%3E%3C/svg%3E") no-repeat right 10px center;border:1px solid rgba(255,255,255,.22);color:#fff;font-weight:700;border-radius:999px;padding:4px 28px 4px 12px}
+.ctx select:hover{background-color:rgba(255,255,255,.2)}
+.ctx option{color:var(--ink)}
+.row{display:flex;gap:18px;align-items:flex-end;flex-wrap:wrap}
+.size{display:flex;align-items:flex-end;gap:8px}
+.size .f{display:flex;flex-direction:column;gap:3px}
+.size small,.q small{font-size:12px;color:#B9D3E6;font-weight:500}
+.size input{width:104px;background:#fff;border:0;border-radius:var(--r-sm);color:var(--blue-xdk);font:800 46px/1 "Saira Condensed";padding:6px 8px;text-align:center}
+.size input::placeholder{color:#C6D3DE}
+.size .sep{font:700 40px/1 "Saira Condensed";color:#8DB6D3;padding-bottom:12px}
+.or{color:#8DB6D3;padding-bottom:20px;font-size:14px}
+.q{flex:1;min-width:300px;display:flex;flex-direction:column;gap:3px}
+.qbox{display:flex;align-items:center;background:#fff;border-radius:var(--r-sm);padding:0 14px;gap:10px;color:var(--muted)}
+.qbox input{flex:1;border:0;outline:0;font-size:19px;padding:15px 0;color:var(--ink);background:transparent}
+.go{background:var(--red);color:#fff;border:0;border-radius:var(--r-sm);padding:0 30px;height:60px;font:700 18px Saira;display:flex;align-items:center;gap:8px}
+.go:hover{background:var(--red-dk)}
+
+/* filter toolbar */
+.tools{max-width:1440px;margin:-34px auto 0;padding:0 28px;position:relative;z-index:3}
+.tools-in{background:var(--surface);border-radius:var(--r-lg);box-shadow:0 6px 24px rgba(0,55,89,.12);display:flex;align-items:stretch;gap:0;flex-wrap:wrap}
+.clases{display:flex;padding:8px;gap:4px;border-right:1px solid var(--line);flex-wrap:wrap}
+.cl{display:flex;flex-direction:column;align-items:center;gap:3px;border:0;background:transparent;border-radius:var(--r-md);padding:7px 12px;font-size:12px;font-weight:600;color:var(--muted);min-width:76px}
+.cl svg.lucide{width:22px;height:22px}
+.cl:hover{background:var(--bg);color:var(--ink)}
+.cl[aria-pressed=true]{background:var(--blue-tint);color:var(--blue)}
+.tgroup{display:flex;align-items:center;gap:14px;padding:8px 16px;border-right:1px solid var(--line)}
+.tgroup:last-child{border-right:0;margin-left:auto}
+.dd{position:relative}
+.ddbtn{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--surface);border-radius:var(--r-sm);padding:8px 12px;font-weight:600;font-size:14px}
+.ddbtn .n{background:var(--blue);color:#fff;border-radius:999px;font-size:11.5px;padding:0 7px}
+.ddpop{position:absolute;top:calc(100% + 6px);left:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);box-shadow:0 10px 30px rgba(0,0,0,.12);padding:6px;min-width:220px;z-index:10}
+.ddpop.r{left:auto;right:0}
+.ddpop label,.ddpop button{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:var(--r-sm);font-size:14px;width:100%;border:0;background:none;text-align:left}
+.ddpop label:hover,.ddpop button:hover{background:var(--bg)}
+.ddpop input{accent-color:var(--blue);width:16px;height:16px}
+.sw{display:flex;align-items:center;gap:8px;font-size:14px;cursor:pointer;user-select:none}
+.sw input{appearance:none;width:36px;height:20px;border-radius:999px;background:#C9D2DB;position:relative;margin:0;cursor:pointer;transition:background .15s}
+.sw input::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .15s}
+.sw input:checked{background:var(--blue)}
+.sw input:checked::after{transform:translateX(16px)}
+.tokens{display:flex;gap:6px;flex-wrap:wrap}
+.token{display:flex;align-items:center;gap:4px;background:var(--blue-tint);color:var(--blue);border:0;border-radius:999px;padding:3px 6px 3px 10px;font-size:13px;font-weight:600}
+.token svg.lucide{width:14px;height:14px}
+
+/* layout */
+main{max-width:1440px;margin:0 auto;padding:18px 28px 40px}
+.split{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(400px,1fr);gap:22px;align-items:start}
+.summary{display:flex;justify-content:space-between;align-items:center;margin:4px 0 12px;font-size:14px;color:var(--muted)}
+.summary b{color:var(--ink)}
+.summary select{border:1px solid var(--line);border-radius:var(--r-sm);padding:5px 8px;background:var(--surface);font-size:13.5px}
+.group{margin-bottom:18px}
+.group h2{font-size:15px;font-weight:700;margin:0 0 8px;display:flex;align-items:center;gap:8px}
+.group h2 .dot{width:10px;height:10px;border-radius:3px}
+.group h2 .c{color:var(--muted);font-weight:500}
+.list{display:flex;flex-direction:column;gap:8px}
+.item{display:grid;grid-template-columns:64px minmax(0,1fr) 150px 130px;gap:16px;align-items:center;padding:10px 16px 10px 10px;border:1px solid var(--line);border-radius:var(--r-md);background:var(--surface);width:100%;text-align:left;position:relative}
+.item:hover{border-color:#B8C6D3}
+.item[aria-selected=true]{border-color:var(--blue);box-shadow:inset 4px 0 0 var(--blue)}
+.thumb{width:64px;height:64px;object-fit:contain;background:var(--bg);border-radius:var(--r-sm)}
+.name{min-width:0}
+.name .m{font:800 19px/1.1 "Saira Condensed";color:var(--blue-xdk)}
+.name .t{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.name .s{font-size:12.5px;color:var(--muted)}
+.tags{display:inline-flex;gap:4px;margin-left:8px;vertical-align:3px}
+.tag{font:600 11px Saira;padding:1px 7px;border-radius:4px}
+.tag.promo{background:var(--bad-bg);color:var(--red-dk)}
+.tag.nc{background:var(--blue-tint);color:var(--blue)}
+.stock .here{font-weight:700;display:flex;align-items:center;gap:6px}
+.stock .here.z{color:var(--none);font-weight:500}
+.stock .net{font-size:12.5px;color:var(--muted)}
+.price{text-align:right}
+.price .n{font:800 22px "Saira Condensed";color:var(--ink)}
+.price .l{font-size:12px;color:var(--muted);text-decoration:line-through}
+.more{background:none;border:0;color:var(--blue);font-weight:700;font-size:13.5px;padding:6px 0}
+
+/* detail */
+.detail{position:sticky;top:12px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;max-height:calc(100vh - 24px);overflow-y:auto}
+.d-head{display:grid;grid-template-columns:150px 1fr;gap:18px;padding:20px;background:linear-gradient(180deg,var(--bg),var(--surface))}
+.d-head img{width:150px;height:150px;object-fit:contain;background:#fff;border-radius:var(--r-md);border:1px solid var(--line)}
+.d-size{font:800 38px/1 "Saira Condensed";color:var(--blue-xdk)}
+.d-name{font-weight:700;font-size:16px;margin:6px 0 2px}
+.d-meta{font-size:13px;color:var(--muted)}
+.d-actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--surface);padding:7px 12px;border-radius:var(--r-sm);font-weight:600;font-size:13.5px}
+.btn:hover{border-color:var(--muted)}
+.btn svg.lucide{width:16px;height:16px}
+.btn.blue{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.blue:hover{background:var(--blue-dk)}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff}
+.sec{padding:16px 20px;border-top:1px solid var(--line)}
+.sec h3{margin:0 0 10px;font-size:14.5px;font-weight:700;display:flex;justify-content:space-between;align-items:baseline}
+.sec h3 small{font-weight:500;color:var(--muted);font-size:12.5px}
+.ladder{display:grid;grid-template-columns:1fr auto;row-gap:5px;font-size:14px}
+.ladder .k{color:var(--muted)}
+.ladder .v{text-align:right}
+.ladder .neg{color:var(--ok);font-weight:600}
+.ladder .tot{border-top:2px solid var(--ink);padding-top:8px;margin-top:4px;font-weight:700;color:var(--ink)}
+.ladder .tot.v{font:800 30px/1 "Saira Condensed";color:var(--ink)}
+.where{display:flex;flex-direction:column;gap:2px}
+.w{display:grid;grid-template-columns:150px 1fr 40px 74px 74px;gap:10px;align-items:center;font-size:13.5px;padding:6px 8px;border-radius:var(--r-sm)}
+.w.me{background:var(--blue-tint);font-weight:700}
+.w .bar{height:8px;background:var(--bg);border-radius:4px;overflow:hidden}
+.w .bar i{display:block;height:100%;background:var(--ok);border-radius:4px}
+.w .wq{text-align:right;font-weight:700}
+.w .sub{text-align:right;color:var(--muted);font-size:12.5px}
+.w.head{color:var(--muted);font-size:12px;font-weight:500;padding-bottom:0}
+.stale{color:var(--warn);font-size:12px;margin-left:4px}
+.boxes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.box{border:1px solid var(--line);border-radius:var(--r-sm);padding:8px 10px}
+.box small{display:block;color:var(--muted);font-size:12px}
+.box b{font:800 22px "Saira Condensed"}
+.callout{border-radius:var(--r-md);padding:12px 14px;font-size:13.5px;display:flex;gap:10px;align-items:center;justify-content:space-between}
+.callout.nc{background:var(--blue-tint);color:var(--blue-xdk)}
+.callout.sus{background:var(--ok-bg)}
+.callout.bad{background:var(--bad-bg);color:#7B1A1A}
+.empty{padding:70px 20px;text-align:center;color:var(--muted)}
+.empty .btn{margin-top:12px}
+
+/* inventario */
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:4px 0 16px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:12px 14px}
+.kpi small{display:block;font-size:12.5px;color:var(--muted)}
+.kpi b{font:800 30px/1.1 "Saira Condensed";color:var(--blue-xdk)}
+.kpi.me{border-color:var(--blue);background:var(--blue-tint)}
+.kpi.alert b{color:var(--warn);font-size:18px;line-height:1.6}
+.invhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-size:14px;color:var(--muted)}
+.inv{display:flex;flex-direction:column;gap:8px}
+.ic{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md)}
+.ic[open]{border-color:var(--blue)}
+.ic summary{list-style:none;display:grid;grid-template-columns:52px 250px minmax(0,1fr) 92px 20px;gap:14px;align-items:center;padding:10px 14px;cursor:pointer}
+.ic summary::-webkit-details-marker{display:none}
+.ic .thumb{width:52px;height:52px}
+.ic .chev{color:var(--muted);transition:transform .15s}
+.ic[open] .chev{transform:rotate(180deg)}
+.tiles{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.tl{width:42px;border-radius:6px;padding:3px 0 2px;text-align:center;line-height:1.05;background:var(--bg);color:#AEB8C2}
+.tl small{display:block;font-size:10px;font-weight:600}
+.tl b{font:800 16px "Saira Condensed"}
+.tl.h1{background:#D6E7F3;color:var(--blue-xdk)}
+.tl.h2{background:#8FBCDD;color:var(--blue-xdk)}
+.tl.h3{background:var(--blue);color:#fff}
+.tl.me{outline:2px solid var(--red);outline-offset:1px}
+.tl.stale{background-image:repeating-linear-gradient(135deg,transparent 0 4px,rgba(181,115,15,.18) 4px 6px)}
+.tiles{flex-direction:column;align-items:flex-start;gap:5px}
+.trow{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+.trow .lbl{font-size:11.5px;color:var(--muted);margin-right:4px}
+.ic .name .t{white-space:normal}
+.tl.bod{width:auto;padding:3px 8px}
+.itot{text-align:right}
+.itot b{display:block;font:800 26px/1 "Saira Condensed";color:var(--ink)}
+.itot small{font-size:12px;color:var(--muted)}
+.ibody{border-top:1px solid var(--line);padding:14px 16px 16px 80px;display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:24px}
+.ibody h4{margin:0 0 8px;font-size:14px}
+.res{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}
+.rc{border:1px solid var(--line);border-radius:var(--r-sm);padding:8px 10px;font-size:12.5px}
+.rc .rt{display:flex;justify-content:space-between;font-weight:700;font-size:13.5px;margin-bottom:4px}
+.rc .rr{display:flex;justify-content:space-between;color:var(--muted)}
+.rc .rr b{color:var(--ink)}
+.legend{display:flex;gap:12px;align-items:center;font-size:12px;color:var(--muted)}
+.legend .tl{width:22px;height:14px;padding:0}
+
+/* customer view */
+.cust{position:fixed;inset:0;background:#fff;z-index:50;display:grid;grid-template-rows:auto 1fr auto}
+.cust header{display:flex;align-items:center;justify-content:space-between;padding:18px 36px;border-bottom:3px solid var(--red)}
+.cust header img{height:54px}
+.cust .body{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:40px;padding:30px 60px;max-width:1300px;margin:0 auto;width:100%}
+.cust .body img{width:100%;max-height:62vh;object-fit:contain}
+.cust .sz{font:800 84px/1 "Saira Condensed";color:var(--blue)}
+.cust .nm{font:700 30px/1.2 Saira;margin:10px 0 24px}
+.cust .pr{font:800 72px/1 "Saira Condensed"}
+.cust .pr small{display:block;font:500 16px Saira;color:var(--muted);margin-top:6px}
+.cust .av{display:inline-flex;align-items:center;gap:10px;margin-top:28px;background:var(--ok-bg);color:var(--ok);font-weight:700;font-size:20px;padding:10px 18px;border-radius:999px}
+.cust .av.w{background:var(--warn-bg);color:var(--warn)}
+.cust footer{display:flex;justify-content:space-between;align-items:center;padding:14px 36px;background:var(--blue);color:#fff;font-size:14px}
+
+/* modal */
+dialog{border:0;border-radius:var(--r-lg);padding:0;width:min(560px,94vw);box-shadow:0 20px 50px rgba(0,30,50,.3)}
+dialog::backdrop{background:rgba(0,30,50,.5)}
+.mh{padding:16px 20px;border-bottom:3px solid var(--red)}
+.mh h2{margin:0;font-size:19px;color:var(--blue-xdk)}
+.mh p{margin:4px 0 0;font-size:13.5px;color:var(--muted)}
+.mb{padding:16px 20px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mb .full{grid-column:1/-1}
+.fl{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted)}
+.fl input,.fl select{border:1px solid var(--line);border-radius:var(--r-sm);padding:9px 10px;color:var(--ink);background:#fff}
+.seg{display:flex;gap:6px}
+.seg label{flex:1;border:1px solid var(--line);border-radius:var(--r-sm);padding:8px;text-align:center;cursor:pointer;color:var(--ink)}
+.seg input{display:none}
+.seg label:has(input:checked){border-color:var(--blue);background:var(--blue-tint);color:var(--blue);font-weight:700}
+.mf{padding:12px 20px;border-top:1px solid var(--line);display:flex;justify-content:flex-end;gap:8px}
+.warnbox{grid-column:1/-1;background:var(--warn-bg);color:#6B4309;border-radius:var(--r-sm);padding:10px 12px;font-size:13.5px}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--blue-xdk);color:#fff;padding:10px 18px;border-radius:8px;font-weight:600;opacity:0;transition:opacity .2s;pointer-events:none;z-index:60}
+.toast.on{opacity:1}
+.demo{font-size:12px;color:var(--muted);text-align:center;padding:10px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="top-in">
+  <img src="img/logo_nieto.png" alt="Multillantas Nieto">
+  <div class="prod"><b>Stock Nieto</b><span>Existencias y precios en vivo</span></div>
+  <div class="sp"></div>
+  <span class="sync" title="Hora de la última consulta de existencias"><i data-lucide="clock"></i><span>Sincronizado</span><b id="syncT">--:--</b></span>
+  <div class="views" role="group" aria-label="Vista">
+    <button type="button" id="vMost" aria-pressed="true"><i data-lucide="store"></i>Mostrador</button>
+    <button type="button" id="vInv" aria-pressed="false"><i data-lucide="warehouse"></i>Inventario</button>
+  </div>
+</div></header>
+
+<section class="hero"><div class="hero-in">
+  <div class="ctx">
+    <label>Sucursal <select id="mySuc"></select></label>
+    <label>Cliente <select id="categ"></select></label>
+    <label>Crédito <select id="cred"><option value="0">Contado</option><option value="15">15 días</option><option value="30">30 días</option><option value="45">45 días</option><option value="60">60 días</option></select></label>
+  </div>
+  <form class="row" id="searchForm">
+    <div class="q"><div class="qbox"><i data-lucide="search"></i><input id="q" placeholder="Medida, clave, modelo o MSPN. Ej. 265 70 17, KO3, BLT-758" aria-label="Buscar llanta"></div></div>
+    <button class="go" type="submit">Buscar</button>
+  </form>
+</div></section>
+
+<div class="tools"><div class="tools-in">
+  <div class="clases" id="clases" role="group" aria-label="Clase"></div>
+  <div class="tgroup">
+    <div class="dd"><button class="ddbtn" id="mBtn" type="button"><i data-lucide="tag"></i>Marca <span class="n" id="mN" hidden></span><i data-lucide="chevron-down"></i></button>
+      <div class="ddpop" id="mPop" hidden></div></div>
+    <div class="tokens" id="mTok"></div>
+  </div>
+  <div class="tgroup">
+    <label class="sw"><input type="checkbox" id="conEx" checked>Solo con existencia</label>
+    <label class="sw"><input type="checkbox" id="renov">Renovado</label>
+  </div>
+  <div class="tgroup">
+    <div class="dd"><button class="ddbtn" id="xBtn" type="button"><i data-lucide="sheet"></i>Exportar<i data-lucide="chevron-down"></i></button>
+      <div class="ddpop r" id="xPop" hidden><button type="button" data-x="f"><i data-lucide="filter"></i>Excel de esta búsqueda</button><button type="button" data-x="t"><i data-lucide="database"></i>Excel de todo el catálogo</button></div></div>
+  </div>
+</div></div>
+
+<main id="main"></main>
+
+<div class="cust" id="cust" hidden></div>
+
+<dialog id="vc">
+  <form method="dialog" id="vcForm">
+    <div class="mh"><h2>Registrar venta caída</h2><p id="vcArt"></p></div>
+    <div class="mb">
+      <label class="fl">Sucursal<select id="vcSuc"></select></label>
+      <label class="fl">Cantidad<input id="vcCant" type="number" min="1" value="1" required></label>
+      <label class="fl full">Cliente<input id="vcCli" placeholder="Nombre del cliente" required></label>
+      <label class="fl full">Motivo<select id="vcCon">
+        <option>Sin existencia en sucursal</option><option>Sin existencia en MNI</option><option>Sin existencia en Michelin</option>
+        <option>Descontinuado</option><option>Compra con otro proveedor</option><option>En consignaciones</option></select></label>
+      <div class="fl full">¿Se cerró la venta?
+        <div class="seg"><label><input type="radio" name="sino" value="S"><span>Sí</span></label><label><input type="radio" name="sino" value="N" checked><span>No</span></label></div>
+      </div>
+      <label class="fl full" id="vcOriW" hidden>¿De dónde se surtió?<select id="vcOri"><option>Transferencia de otra sucursal</option><option>Proveedor externo</option><option>Michelin</option><option>Bodega central</option></select></label>
+      <label class="fl full">Comentario<input id="vcCom" placeholder="Opcional"></label>
+      <div class="warnbox" id="vcWarn" hidden></div>
+    </div>
+    <div class="mf"><button class="btn" value="cancel" formnovalidate>Cancelar</button><button class="btn red" id="vcSave" value="save">Guardar venta caída</button></div>
+  </form>
+</dialog>
+<div class="toast" id="toast"></div>
+<div class="demo">Maqueta con datos de ejemplo. Precios por categoría simulados.</div>
+
+<script>
+const SUC=[["QRO","Querétaro"],["CEL","Celaya"],["SLP","San Luis Potosí"],["AGS","Aguascalientes"],["LEO","León"],["IRA","Irapuato"],["REN","Renovado"],["GDL","Guadalajara"],["SIL","Silao"],["IRC","Irapuato Centro"],["LIC","Licitaciones"],["BCE","Bodega Celaya"],["TLA","Tlalnepantla"],["WEB","Web"],["ALT","Altamira"],["BQRO","Bodega Qro"],["VIGA","La Viga"],["BALT","Bodega Altamira"],["SJR","San Juan del Río"]];
+const STALE=new Set(["BALT"]);
+const CATEG=[["1","Piso",0],["2","Flotillero",4],["3","Transportista",5],["7","Distribuidor mayorista",9],["8","Empleado",12],["12","Premium",6],["14","Premium plus",8],["15","Oro",7],["16","Plata",5],["24","E-commerce",3]];
+const CLASES=[["","Todas","layout-grid"],["Auto","Auto","car"],["Camión","Camión","truck"],["Agrícola","Agrícola","tractor"],["Industrial","Industrial","forklift"],["Muevetierra","Muevetierra","construction"],["Moto","Moto","bike"],["Cámaras","Cámaras","circle-dot"]];
+const MARCAS=["Michelin","BFGoodrich","Uniroyal","BFGoodrich/Uniroyal MTO","Continental","Bridgestone","Firestone","Toyo","Fronway","Lanvigator","Rovelo","Otras marcas"];
+const A=[
+ {cve:"BLT-758",nom:"Advantage Control HT 112T",med:"245/75R17",an:245,se:75,ri:17,marca:"BFGoodrich",clase:"Auto",mspn:"18534",stat:"Gamma",lista:4079.84,desc:25,promo:0,img:"img/BLT-758.jpg",ficha:true,
+  st:{QRO:4,AGS:4,GDL:4},proc:{QRO:1},pen:{SLP:6},m05:0,m21:1,mich:{u21:38,u05:12}},
+ {cve:"BLT-760",nom:"Advantage Control HT GO 115T",med:"265/70R17",an:265,se:70,ri:17,marca:"BFGoodrich",clase:"Auto",mspn:"78845",stat:"Gamma",lista:3059.88,desc:25,promo:0,img:"img/BLT-760.jpg",ficha:true,
+  st:{GDL:2,VIGA:2},proc:{},pen:{QRO:8},m05:0,m21:0,mich:{u21:120,u05:40}},
+ {cve:"BLT-761",nom:"All-Terrain T/A KO3 121S",med:"265/70R17",an:265,se:70,ri:17,marca:"BFGoodrich",clase:"Auto",mspn:"10293",stat:"Gamma",lista:7480.00,desc:25,promo:0,img:"img/BLT-755.png",ficha:false,
+  st:{},proc:{},pen:{},m05:0,m21:0,mich:{u21:0,u05:0},sus:"BLT-760"},
+ {cve:"BLT-759",nom:"Advantage Control 102V",med:"235/55R20",an:235,se:55,ri:20,marca:"BFGoodrich",clase:"Auto",mspn:"72424",stat:"Gamma",lista:3869.85,desc:25,promo:0,img:"img/BLT-759.jpg",ficha:true,
+  st:{IRA:1,GDL:1},proc:{IRA:1},pen:{},m05:0,m21:1,mich:{u21:6,u05:0}},
+ {cve:"BLT-755",nom:"All-Terrain T/A KO3 108R",med:"33X12.50R15",an:33,se:12.5,ri:15,marca:"BFGoodrich",clase:"Auto",mspn:"88627",stat:"Gamma",lista:8117.00,desc:25,promo:0,img:"img/BLT-755.png",ficha:false,nc:"Campaña KO3 otoño: 3% de nota de crédito adicional",
+  st:{QRO:4,LEO:4,GDL:4,ALT:5,VIGA:2},proc:{LEO:2},pen:{AGS:4},m05:0,m21:64,mich:{u21:210,u05:85}},
+ {cve:"BLT-756",nom:"All-Terrain T/A KO3 104R",med:"30X9.50R15",an:30,se:9.5,ri:15,marca:"BFGoodrich",clase:"Auto",mspn:"05788",stat:"Gamma",lista:6668.00,desc:25,promo:0,img:"img/BLT-756.png",ficha:false,
+  st:{VIGA:1},proc:{},pen:{},m05:0,m21:81,mich:{u21:44,u05:9}},
+ {cve:"BLT-757",nom:"All-Terrain T/A KO3 114R",med:"33/10.50R15",an:33,se:10.5,ri:15,marca:"BFGoodrich",clase:"Auto",mspn:"73184",stat:"Gamma",lista:7728.00,desc:25,promo:0,img:"img/BLT-757.png",ficha:false,
+  st:{QRO:2},proc:{QRO:2},pen:{},m05:0,m21:1,mich:{u21:3,u05:0}},
+ {cve:"BAU-857",nom:"g-Force COMP-3 Phenom 102Y",med:"245/45ZR19",an:245,se:45,ri:19,marca:"BFGoodrich",clase:"Auto",mspn:"82875",stat:"Gamma",lista:5249.79,desc:10,promo:8,img:"img/generico.png",ficha:false,
+  st:{QRO:4,LIC:4},proc:{},pen:{},m05:0,m21:0,mich:{u21:16,u05:2}},
+ {cve:"BLT-754",nom:"g-Force COMP-3 Phenom 103Y",med:"245/45ZR20",an:245,se:45,ri:20,marca:"BFGoodrich",clase:"Auto",mspn:"78725",stat:"Gamma",lista:3749.85,desc:10,promo:8,img:"img/generico.png",ficha:false,
+  st:{LIC:6},proc:{},pen:{},m05:0,m21:0,mich:{u21:0,u05:0}},
+ {cve:"AOM-056",nom:"Sure EKT2 Ultra TL Seba 14CP",med:"16.9-28",an:16.9,se:0,ri:28,marca:"Otras marcas",clase:"Agrícola",mspn:"SEB2816",stat:"Gamma",lista:9711.45,desc:0,promo:0,img:"img/generico.png",ficha:false,
+  st:{SLP:2},proc:{},pen:{},m05:0,m21:0,mich:null},
+];
+const byCve=Object.fromEntries(A.map(a=>[a.cve,a]));
+const $=s=>document.querySelector(s);
+const money=n=>"$"+n.toLocaleString("es-MX",{minimumFractionDigits:2,maximumFractionDigits:2});
+const sucName=k=>(SUC.find(s=>s[0]===k)||[k,k])[1];
+const icons=()=>window.lucide&&lucide.createIcons();
+const state={view:"most",sel:null,clase:"",marca:new Set(),all:false,showNone:false,results:[],searched:false,sort:"disp"};
+
+$("#mySuc").innerHTML=SUC.map(([k,n])=>`<option value="${k}">${n}</option>`).join("");
+$("#categ").innerHTML=CATEG.map(([k,n])=>`<option value="${k}">${n}</option>`).join("");
+$("#vcSuc").innerHTML=SUC.map(([k,n])=>`<option value="${k}">${n}</option>`).join("");
+try{const s=localStorage.getItem("mySuc");if(s)$("#mySuc").value=s}catch(e){}
+
+// clase tabs
+$("#clases").innerHTML=CLASES.map(([v,l,ic])=>`<button type="button" class="cl" data-v="${v}" aria-pressed="${v===state.clase}"><i data-lucide="${ic}"></i>${l}</button>`).join("");
+$("#clases").onclick=e=>{const b=e.target.closest(".cl");if(!b)return;state.clase=b.dataset.v;document.querySelectorAll(".cl").forEach(x=>x.setAttribute("aria-pressed",x.dataset.v===state.clase));run()};
+// marca dropdown
+$("#mPop").innerHTML=MARCAS.map(m=>`<label><input type="checkbox" value="${m}">${m}</label>`).join("");
+function syncMarca(){
+  const n=state.marca.size;$("#mN").hidden=!n;$("#mN").textContent=n;
+  $("#mTok").innerHTML=[...state.marca].map(m=>`<button type="button" class="token" data-m="${m}">${m}<i data-lucide="x"></i></button>`).join("");
+  document.querySelectorAll("#mPop input").forEach(i=>i.checked=state.marca.has(i.value));icons();
+}
+$("#mPop").onchange=e=>{const v=e.target.value;e.target.checked?state.marca.add(v):state.marca.delete(v);syncMarca();run()};
+$("#mTok").onclick=e=>{const t=e.target.closest(".token");if(!t)return;state.marca.delete(t.dataset.m);syncMarca();run()};
+const pops=[["#mBtn","#mPop"],["#xBtn","#xPop"]];
+pops.forEach(([b,p])=>$(b).onclick=e=>{e.stopPropagation();const h=$(p).hidden;pops.forEach(([,q])=>$(q).hidden=true);$(p).hidden=!h});
+document.addEventListener("click",e=>{if(!e.target.closest(".ddpop"))pops.forEach(([,p])=>$(p).hidden=true)});
+$("#xPop").onclick=e=>{const b=e.target.closest("[data-x]");if(!b)return;$("#xPop").hidden=true;toast(b.dataset.x==="f"?"Descargando Excel de esta búsqueda":"Descargando Excel de todo el catálogo")};
+
+function pricing(a){
+  const extra=+CATEG.find(c=>c[0]===$("#categ").value)[2];
+  const credPen={0:0,15:1,30:2,45:3,60:4}[$("#cred").value];
+  const desc=a.desc?Math.max(0,a.desc+extra-credPen):0;
+  const afterDesc=a.lista*(1-desc/100);
+  const pv=afterDesc*(1-a.promo/100);
+  const iva=pv*.16;
+  return {lista:a.lista,desc,descAmt:a.lista-afterDesc,promo:a.promo,promoAmt:afterDesc-pv,pv,iva,neto:pv+iva};
+}
+const total=a=>Object.values(a.st).reduce((x,y)=>x+y,0);
+const here=a=>a.st[$("#mySuc").value]||0;
+
+function search(){
+  let q=$("#q").value.trim().toLowerCase(),f={};
+  let m;
+  if(m=q.match(/^(\d{2,3})\s*[\/\s-]\s*(\d{2})\s*(?:z?r|\/|\s)\s*(\d{2})$/)){f={an:m[1],se:m[2],ri:m[3]};q=""}
+  else if(m=q.match(/^(\d{2,3})\s*[\/\s]\s*(\d{2})$/)){f={an:m[1],se:m[2]};q=""}
+  else if(m=q.match(/^(?:rin\s*|r)(\d{2})$/)){f={ri:m[1]};q=""}
+  return A.filter(a=>{
+    if(f.an&&String(a.an)!==f.an)return false;
+    if(f.se&&String(a.se)!==f.se)return false;
+    if(f.ri&&String(a.ri)!==f.ri)return false;
+    if(q&&!(a.cve+" "+a.nom+" "+a.mspn+" "+a.med+" "+a.marca).toLowerCase().includes(q))return false;
+    if(state.clase&&a.clase!==state.clase)return false;
+    if(state.marca.size&&!state.marca.has(a.marca))return false;
+    return true;
+  });
+}
+function run(){
+  state.results=search();
+  const r=state.results;
+  if(state.sel&&!r.includes(byCve[state.sel]))state.sel=null;
+  if(!state.sel&&r.length)state.sel=(r.find(a=>here(a))||r.find(a=>total(a))||r[0]).cve;
+  $("#syncT").textContent=new Date().toLocaleTimeString("es-MX",{hour:"2-digit",minute:"2-digit",hour12:true}).toUpperCase();
+  render();
+}
+function sorted(arr){
+  const s=state.sort;
+  return arr.slice().sort((x,y)=>s==="pa"?pricing(x).neto-pricing(y).neto:s==="pd"?pricing(y).neto-pricing(x).neto:total(y)-total(x));
+}
+
+function itemHTML(a){
+  const p=pricing(a),h=here(a),t=total(a),n=Object.keys(a.st).length;
+  const tags=[a.promo?'<span class="tag promo">Promo</span>':"",a.nc?'<span class="tag nc">Campaña</span>':""].join("");
+  const stockTxt=t===0?`<div class="here z">Sin existencia</div><div class="net">${a.sus?"Tiene sustituto":"Registra venta caída"}</div>`
+    :`<div class="here ${h?"":"z"}">${h?h+" aquí":"No hay aquí"}</div><div class="net">${t} en ${n} ${n===1?"sucursal":"sucursales"}</div>`;
+  return `<button class="item" role="option" aria-selected="${state.sel===a.cve}" data-cve="${a.cve}">
+    <img class="thumb" src="${a.img}" alt="" loading="lazy">
+    <div class="name"><div class="m">${a.med}<span class="tags">${tags}</span></div><div class="t">${a.marca} ${a.nom}</div><div class="s">${a.cve}, MSPN ${a.mspn}</div></div>
+    <div class="stock">${stockTxt}</div>
+    <div class="price">${p.desc||p.promo?`<div class="l">${money(p.lista*1.16)}</div>`:""}<div class="n">${money(p.neto)}</div></div>
+  </button>`;
+}
+
+function detailHTML(a){
+  const p=pricing(a),me=$("#mySuc").value,t=total(a);
+  const rows=SUC.map(([k,n])=>({k,n,q:a.st[k]||0,pr:a.proc[k]||0,pe:a.pen[k]||0}))
+    .filter(r=>state.all||r.q||r.pr||r.pe||r.k===me)
+    .sort((x,y)=>(y.k===me)-(x.k===me)||y.q-x.q);
+  const max=Math.max(1,...rows.map(r=>r.q));
+  const sus=a.sus&&byCve[a.sus];
+  return `<div class="d-head"><img src="${a.img}" alt="${a.marca} ${a.nom}">
+    <div><div class="d-size">${a.med}</div><div class="d-name">${a.marca} ${a.nom}</div>
+    <div class="d-meta">${a.cve}, MSPN ${a.mspn}, ${a.clase}, ${a.stat}</div>
+    <div class="d-actions"><button class="btn blue" id="showCust"><i data-lucide="presentation"></i>Mostrar al cliente</button>${a.ficha?'<button class="btn"><i data-lucide="file-text"></i>Ficha técnica</button>':""}<button class="btn" id="openVC"><i data-lucide="clipboard-x"></i>Venta caída</button></div></div></div>
+  ${t===0?`<div class="sec"><div class="callout bad"><span>No hay existencia en ninguna sucursal. Ofrece el sustituto o registra la venta caída.</span></div></div>`:""}
+  ${sus?`<div class="sec"><h3>Alternativa disponible</h3><div class="callout sus"><span><b>${sus.med} ${sus.marca} ${sus.nom}</b><br>${total(sus)} en la red, ${money(pricing(sus).neto)}</span><button class="btn" data-go="${sus.cve}">Ver sustituto</button></div></div>`:""}
+  <div class="sec"><h3>Precio para cliente ${$("#categ").selectedOptions[0].text.toLowerCase()}, ${$("#cred").selectedOptions[0].text}<small>por pieza</small></h3>
+    <div class="ladder">
+      <span class="k">Precio de lista</span><span class="v">${money(p.lista)}</span>
+      ${p.desc?`<span class="k">Descuento ${p.desc}%</span><span class="v neg">−${money(p.descAmt)}</span>`:""}
+      ${p.promo?`<span class="k">Promoción ${p.promo}%</span><span class="v neg">−${money(p.promoAmt)}</span>`:""}
+      <span class="k">Precio de venta</span><span class="v">${money(p.pv)}</span>
+      <span class="k">IVA 16%</span><span class="v">${money(p.iva)}</span>
+      <span class="k tot">Precio neto</span><span class="v tot">${money(p.neto)}</span>
+    </div>
+    ${a.nc?`<div class="callout nc" style="margin-top:12px"><span>${a.nc}</span><button class="btn"><i data-lucide="file-text"></i>Ver campaña</button></div>`:""}
+  </div>
+  <div class="sec"><h3>¿Dónde hay?<small>${t} disponibles en total</small></h3>
+    <div class="where">
+      <div class="w head"><span>Sucursal</span><span></span><span style="text-align:right">Disp.</span><span style="text-align:right">En proceso</span><span style="text-align:right">Por recibir</span></div>
+      ${rows.map(r=>`<div class="w ${r.k===me?"me":""}"><span>${r.n}${STALE.has(r.k)?'<span class="stale">sin actualizar</span>':""}</span><span class="bar"><i style="width:${r.q/max*100}%"></i></span><span class="wq">${r.q}</span><span class="sub">${r.pr||"–"}</span><span class="sub">${r.pe||"–"}</span></div>`).join("")}
+    </div>
+    <button class="more" id="toggleAll">${state.all?"Ver solo sucursales con movimiento":"Ver las "+SUC.length+" sucursales"}</button>
+  </div>
+  <div class="sec"><h3>Bodegas e inventario Michelin</h3>
+    <div class="boxes">
+      <div class="box"><small>Bodega M5</small><b>${a.m05}</b></div>
+      <div class="box"><small>Bodega M21</small><b>${a.m21}</b></div>
+      <div class="box"><small>Michelin ULT-21 / ULT-05</small><b>${a.mich?a.mich.u21+" / "+a.mich.u05:"No aplica"}</b></div>
+    </div>
+  </div>`;
+}
+
+function render(){state.view==="inv"?renderInv():renderMost()}
+
+function tileCls(q,max){if(!q)return"";const r=q/max;return r>.66?"h3":r>.33?"h2":"h1"}
+function renderInv(){
+  const me=$("#mySuc").value;
+  let r=state.searched?state.results:A;
+  if($("#conEx").checked)r=r.filter(a=>total(a)||a.m05||a.m21);
+  r=sorted(r);
+  const sum=(fn)=>r.reduce((x,a)=>x+fn(a),0);
+  const proc=a=>Object.values(a.proc).reduce((x,y)=>x+y,0),pen=a=>Object.values(a.pen).reduce((x,y)=>x+y,0);
+  const max=Math.max(1,...r.flatMap(a=>Object.values(a.st)));
+  $("#main").innerHTML=`
+  <div class="kpis">
+    <div class="kpi me"><small>Piezas en ${sucName(me)}</small><b>${sum(here)}</b></div>
+    <div class="kpi"><small>Piezas en toda la red</small><b>${sum(total)}</b></div>
+    <div class="kpi"><small>En proceso</small><b>${sum(proc)}</b></div>
+    <div class="kpi"><small>Por recibir</small><b>${sum(pen)}</b></div>
+    <div class="kpi alert"><small>Sucursales sin actualizar</small><b>${[...STALE].map(sucName).join(", ")||"Ninguna"}</b></div>
+  </div>
+  <div class="invhead"><span><b style="color:var(--ink)">${r.length} artículos</b>. Clic en uno para ver el desglose de reservas.</span>
+    <span class="legend">Menos <span class="tl h1"></span><span class="tl h2"></span><span class="tl h3"></span> Más &nbsp; <span class="tl me" style="background:#fff"></span> Tu sucursal
+    <select id="sort" aria-label="Ordenar" style="margin-left:10px"><option value="disp">Más existencia primero</option><option value="pa">Precio menor a mayor</option><option value="pd">Precio mayor a menor</option></select></span></div>
+  <div class="inv">${r.map(a=>{
+    const tiles=SUC.map(([k,n])=>{const q=a.st[k]||0;return `<span class="tl ${tileCls(q,max)} ${k===me?"me":""} ${STALE.has(k)?"stale":""}" title="${n}: ${q}${STALE.has(k)?" (sin actualizar)":""}"><small>${k}</small><b>${q}</b></span>`}).join("");
+    const bod=`<span class="tl bod ${a.m05?"h1":""}" title="Bodega M5"><small>M5</small><b>${a.m05}</b></span><span class="tl bod ${a.m21?"h1":""}" title="Bodega M21"><small>M21</small><b>${a.m21}</b></span>${a.mich?`<span class="tl bod ${a.mich.u21?"h1":""}" title="Inventario Michelin ULT-21 / ULT-05"><small>Michelin</small><b>${a.mich.u21}/${a.mich.u05}</b></span>`:""}`;
+    const rs=SUC.filter(([k])=>a.st[k]||a.proc[k]||a.pen[k]).map(([k,n])=>{const ov=a.proc[k]||0;return `<div class="rc"><div class="rt"><span>${n}</span><span>${a.st[k]||0} disp.</span></div>
+      <div class="rr"><span>Orden de venta</span><b>${ov}</b></div><div class="rr"><span>Orden de surtido</span><b>0</b></div><div class="rr"><span>Virtual</span><b>0</b></div><div class="rr"><span>Evidencias</span><b>0</b></div><div class="rr"><span>Proceso de recepción</span><b>${a.pen[k]||0}</b></div></div>`}).join("");
+    return `<details class="ic"><summary>
+      <img class="thumb" src="${a.img}" alt="" loading="lazy">
+      <div class="name"><div class="m">${a.med}</div><div class="t">${a.marca} ${a.nom}</div><div class="s">${a.cve}, MSPN ${a.mspn}</div></div>
+      <div class="tiles"><div class="trow">${tiles}</div><div class="trow"><span class="lbl">Bodegas y Michelin</span>${bod}</div></div>
+      <div class="itot"><b>${total(a)}</b><small>en la red</small></div>
+      <i data-lucide="chevron-down" class="chev"></i></summary>
+      <div class="ibody"><div><h4>Desglose de reservas por sucursal</h4><div class="res">${rs||'<span style="color:var(--muted);font-size:13.5px">Sin existencia ni movimientos.</span>'}</div></div>
+      <div><h4>Acciones</h4><div style="display:flex;flex-direction:column;gap:8px;align-items:flex-start"><button class="btn" data-open="${a.cve}"><i data-lucide="store"></i>Ver en mostrador</button>${a.sus?`<button class="btn" data-go="${a.sus}"><i data-lucide="repeat"></i>Ver sustituto</button>`:""}<button class="btn" data-vc="${a.cve}"><i data-lucide="clipboard-x"></i>Registrar venta caída</button></div></div></div>
+    </details>`}).join("")||'<div class="empty">No hay artículos con existencia para esta búsqueda.</div>'}</div>`;
+  const so=$("#sort");if(so){so.value=state.sort;so.onchange=()=>{state.sort=so.value;render()}}
+  icons();
+}
+
+function renderMost(){
+  const r=state.results,me=$("#mySuc").value,con=$("#conEx").checked;
+  if(!state.searched){$("#main").innerHTML=`<div class="empty">Escribe una medida o un modelo para ver qué hay, dónde y a qué precio.</div>`;return}
+  const g1=sorted(r.filter(a=>here(a))),g2=sorted(r.filter(a=>!here(a)&&total(a))),g3=r.filter(a=>!total(a));
+  const grp=(t,col,arr)=>arr.length?`<div class="group"><h2><span class="dot" style="background:${col}"></span>${t} <span class="c">${arr.length}</span></h2><div class="list" role="listbox">${arr.map(itemHTML).join("")}</div></div>`:"";
+  const sel=byCve[state.sel];
+  $("#main").innerHTML=r.length?`<div class="split"><div>
+     <div class="summary"><span><b>${r.length} ${r.length===1?"resultado":"resultados"}</b>, ${g1.length} con existencia en ${sucName(me)}</span>
+     <select id="sort" aria-label="Ordenar"><option value="disp">Más existencia primero</option><option value="pa">Precio menor a mayor</option><option value="pd">Precio mayor a menor</option></select></div>
+     ${grp("Disponible en "+sucName(me),"var(--ok)",g1)}${grp("Disponible en otras sucursales","var(--warn)",g2)}
+     ${con&&!state.showNone?(g3.length?`<button class="more" id="showNone">Mostrar ${g3.length} sin existencia (con alternativas)</button>`:""):grp("Sin existencia","var(--none)",g3)}</div>
+   <aside class="detail" aria-live="polite">${sel?detailHTML(sel):""}</aside></div>`
+   :`<div class="empty">No encontramos esa medida o modelo en el catálogo.<br><button class="btn red" id="vcNone"><i data-lucide="clipboard-x"></i>Registrar venta caída de medida no existente</button></div>`;
+  const so=$("#sort");if(so){so.value=state.sort;so.onchange=()=>{state.sort=so.value;render()}}
+  icons();
+}
+
+function showCust(a){
+  const p=pricing(a),h=here(a),t=total(a),me=$("#mySuc").value;
+  const av=h?`<span class="av"><i data-lucide="check-circle-2"></i>Disponible hoy en ${sucName(me)}</span>`
+    :t?`<span class="av w"><i data-lucide="truck"></i>Disponible bajo pedido</span>`:`<span class="av w">Consulta disponibilidad</span>`;
+  $("#cust").innerHTML=`<header><img src="img/logo_nieto.png" alt="Multillantas Nieto"><button class="btn" id="closeCust"><i data-lucide="x"></i>Cerrar</button></header>
+   <div class="body"><img src="${a.img}" alt="${a.marca} ${a.nom}"><div>
+     <div class="sz">${a.med}</div><div class="nm">${a.marca}<br>${a.nom}</div>
+     <div class="pr">${money(p.neto)}<small>Precio por pieza, IVA incluido</small></div>${av}</div></div>
+   <footer><span>Multillantas Nieto, sucursal ${sucName(me)}</span><span>Precio sujeto a existencia</span></footer>`;
+  $("#cust").hidden=false;icons();
+}
+
+// events
+$("#searchForm").onsubmit=e=>{e.preventDefault();state.searched=true;state.sel=null;state.showNone=false;run()};
+["#mySuc","#categ","#cred","#conEx","#renov"].forEach(s=>$(s).onchange=()=>{try{localStorage.setItem("mySuc",$("#mySuc").value)}catch(e){};run()});
+function setView(v){state.view=v;$("#vMost").setAttribute("aria-pressed",v==="most");$("#vInv").setAttribute("aria-pressed",v==="inv");render()}
+$("#vMost").onclick=()=>setView("most");
+$("#vInv").onclick=()=>setView("inv");
+$("#main").onclick=e=>{
+  const it=e.target.closest(".item");if(it){state.sel=it.dataset.cve;render();return}
+  const op=e.target.closest("[data-open]");if(op){state.sel=op.dataset.open;if(!state.results.includes(byCve[state.sel]))state.results.push(byCve[state.sel]);setView("most");return}
+  const vcb=e.target.closest("[data-vc]");if(vcb){openVC(byCve[vcb.dataset.vc]);return}
+  const go=e.target.closest("[data-go]");if(go){state.sel=go.dataset.go;if(!state.results.includes(byCve[state.sel]))state.results.push(byCve[state.sel]);setView("most");return}
+  const id=(e.target.closest("button")||{}).id;
+  if(id==="toggleAll"){state.all=!state.all;render()}
+  else if(id==="showNone"){state.showNone=true;render()}
+  else if(id==="openVC")openVC(byCve[state.sel]);
+  else if(id==="vcNone")openVC(null);
+  else if(id==="showCust")showCust(byCve[state.sel]);
+};
+$("#cust").onclick=e=>{if(e.target.closest("#closeCust"))$("#cust").hidden=true};
+document.addEventListener("keydown",e=>{if(e.key==="Escape")$("#cust").hidden=true});
+let vcArt=null;
+function openVC(a){
+  vcArt=a;$("#vcForm").reset();
+  $("#vcArt").textContent=a?`${a.med} ${a.marca} ${a.nom} (${a.cve})`:"Medida no existente en gamma Nieto";
+  $("#vcSuc").value=$("#mySuc").value;$("#vcWarn").hidden=true;$("#vcOriW").hidden=true;$("#vcSave").textContent="Guardar venta caída";
+  $("#vc").showModal();
+}
+$("#vcForm").onchange=()=>{$("#vcOriW").hidden=document.querySelector("input[name=sino]:checked").value!=="S";$("#vcWarn").hidden=true;$("#vcSave").textContent="Guardar venta caída"};
+$("#vcSave").onclick=e=>{
+  if(!$("#vcForm").reportValidity()){e.preventDefault();return}
+  const q=vcArt?(vcArt.st[$("#vcSuc").value]||0):0;
+  if(q>0&&$("#vcWarn").hidden){e.preventDefault();$("#vcWarn").hidden=false;$("#vcWarn").textContent=`${$("#vcSuc").selectedOptions[0].text} sí tiene ${q} en existencia. Si aun así quieres registrarla, vuelve a guardar.`;$("#vcSave").textContent="Guardar de todos modos";return}
+  setTimeout(()=>toast("Venta caída guardada"),50);
+};
+function toast(t){const el=$("#toast");el.textContent=t;el.classList.add("on");setTimeout(()=>el.classList.remove("on"),2200)}
+
+$("#q").value="R17";state.searched=true;run();icons();
+</script>
+</body>
+</html>
