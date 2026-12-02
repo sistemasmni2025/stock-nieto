@@ -112,3 +112,27 @@ Paginación: 50 por página con "Cargar más" (el viejo usaba 20 × 661 páginas
 
 ## 9. Decisiones
 - Lectura en local: **BD de producción con usuario solo lectura** (aprobado 2026-10-13). Ventas caídas en local se guardan en `stock_nieto_local.ventascaidas`. Escribir en `ventascaidas` de producción queda para cuando se despliegue y el usuario lo autorice explícitamente.
+
+---
+
+# Fase 2: Cotizador (2026-10-14)
+
+## Objetivo
+Centralizar en Stock Nieto lo que hoy está disperso: el asesor arma la cotización desde Mostrador, elige al cliente (sus condiciones se llenan solas desde el ERP), la guarda, la imprime/envía y la muestra al cliente. "Vender" queda como esqueleto hasta conocer el procedimiento real.
+
+## Hallazgos que sostienen el diseño
+- GeneXus: cotización y venta están desconectadas; la tabla `cotizacion` de producción casi no se usa (195 registros, 2013-2016).
+- `cliente.ClienteId` = clave del ERP (`Clicve`). Validado contra `categoriacliente`.
+- ERP `acategoriacliente` (SOAP, consulta): entrada `Clicve` → `Categncve`, `Clidcred`, `Agecve`, `Agenom`, `Agecorreo`. Hosts por sucursal en `ws-hosts.json` (red interna, alcanzable desde esta PC).
+- Venta real (para después): crear venta → precio por cliente `awspv` → validar stock `awsexgpo` → `aoventa` (regresa orden). Documentado en `Existencias.txt` (GuardarVenta 7006) y Nieto 360° `compra.js`.
+
+## Flujo
+1. **Mostrador**: "Agregar a cotización" en el detalle y botón rápido por renglón. Contador "Cotización (n)" en el encabezado: selector de partidas (no carrito), persiste en el navegador.
+2. **Cotizador**: buscador de cliente (nombre, RFC, clave; filtro "Solo mi cartera" por AsesorId) u opción "Cliente de mostrador" (Piso, contado). Al elegir: consulta ERP → categoría y crédito (editables, marcados "del ERP"). Partidas con cantidad editable, existencia en mi sucursal, precio unitario por categoría/crédito (motor validado), descuento, IVA, total. Acciones: Guardar (folio), PDF (modal + descarga), Mostrar al cliente, Enviar por correo, Vender (deshabilitado: "pendiente de definir proceso").
+3. **Mis cotizaciones**: lista filtrable por quien registra; abrir y retomar.
+
+## Reglas
+- Precios se recalculan SIEMPRE en el servidor; nunca se confía en precios del navegador.
+- Cotizaciones se guardan en la base LOCAL (`stock_nieto_local`), tablas propias `sn_cotizacion` / `sn_cotizacion_detalle`. Nada se escribe en producción.
+- El ERP solo se usa con servicios de consulta en lista blanca (`acategoriacliente`; `awspv` cuando se integre). `aoventa` prohibido hasta autorización explícita.
+- Correo en pruebas: todo envío se redirige a una dirección de prueba configurada (`MAIL_PRUEBA`); sin ella, el envío se rechaza.

@@ -1,0 +1,28 @@
+{
+  "name": "stock-nieto",
+  "version": "1.0.0",
+  "description": "Consulta de existencias y precios - Multillantas Nieto",
+  "main": "server/index.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js",
+    "test": "node --test server/test",
+    "migrar": "node server/scripts/migrar.js"
+  },
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "exceljs": "^4.4.0",
+    "express": "^5.3.0",
+    "mysql2": "^3.24.6",
+    "nodemailer": "^10.1.1",
+    "pdfkit": "^0.20.2",
+    "sharp": "^0.35.5"
+  },
+  "private": true
+}
