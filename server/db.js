@@ -61,8 +61,12 @@ async function escribirLocal(sql, params = []) {
   return r;
 }
 
+// Permisos de escritura del usuario de lectura: si tiene alguno, no arranca.
 async function verificarPermisos() {
-  if (LOCAL.test(config.DB_READ_HOST)) return { local: true };
+  // Solo el espejo de desarrollo se salta la revisión; en el servidor la base de producción también es "local".
+  if (LOCAL.test(config.DB_READ_HOST) && /espejo/i.test(config.DB_READ_DB)) return { local: true };
+  // Producción y base propia en el mismo MySQL (Multi2): el usuario de escritura no debe alcanzar producción.
+  if (LOCAL.test(config.DB_READ_HOST)) await verificarEscritura();
   const filas = await leer('SHOW GRANTS');
   const permisos = filas.map(f => Object.values(f)[0]).join(' ; ');
   const peligrosos = ['INSERT', 'UPDATE', 'DELETE', 'DROP', 'ALTER', 'CREATE', 'TRUNCATE',
@@ -78,6 +82,19 @@ async function verificarPermisos() {
 async function cerrar() {
   await Promise.all([lectura && lectura.end(), escritura && escritura.end()]);
   lectura = escritura = null;
+}
+
+// El usuario de escritura solo puede tener permisos sobre su propia base (nunca sobre las de producción).
+async function verificarEscritura() {
+  if (!config.DB_WRITE_DB) return;
+  if (config.DB_WRITE_DB === config.DB_READ_DB) throw new Error('La base de escritura no puede ser la de lectura');
+  const filas = await escribirLocal('SHOW GRANTS FOR CURRENT_USER()');
+  const propia = (base) => base.replace(/`/g, '').replace(/\\_/g, '_').toLowerCase() === config.DB_WRITE_DB.toLowerCase();
+  const ajenos = filas.map(f => String(Object.values(f)[0])).filter(g => {
+    const m = g.match(/^GRANT\s+(.+?)\s+ON\s+(\S+?)\.\S+\s+TO/i);
+    return m && !/^USAGE$/i.test(m[1].trim()) && !propia(m[2]);
+  });
+  if (ajenos.length) throw new Error('El usuario de escritura tiene permisos fuera de ' + config.DB_WRITE_DB + '. Stock Nieto exige uno limitado a su base.');
 }
 
 module.exports = { esSoloLectura, leer, escribirLocal, verificarPermisos, cerrar };

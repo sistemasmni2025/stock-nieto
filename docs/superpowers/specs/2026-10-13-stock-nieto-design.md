@@ -71,7 +71,7 @@ Un solo campo que interpreta:
 ### Vista Inventario
 - Tarjetas resumen: piezas en mi sucursal, en toda la red, en proceso, por recibir, sucursales sin actualizar.
 - Un renglón por artículo: cuadritos por sucursal con intensidad de color según cantidad (mi sucursal con marco rojo, sin actualizar rayada); segunda línea: bodegas M5, M21, Michelin; total en red.
-- Al expandir: **desglose de reservas** por sucursal (orden de venta, orden de surtido, virtual, evidencias, proceso de recepción) + acciones (ver en mostrador, sustituto, venta caída).
+- Al expandir: **desglose de reservas** por sucursal (orden de venta, orden servicio, virtual, evidencias, proceso de recepción) + acciones (ver en mostrador, sustituto, venta caída).
 
 ### Cambio de vista
 **Se conservan búsqueda y filtros; los datos se vuelven a consultar** (resincroniza y actualiza la hora). Así el asesor ve el mismo artículo en las dos lentes sin reescribir.

@@ -31,12 +31,14 @@ function partirDescripcion(d) {
   return m ? { medida: m[0].trim(), resto: d.slice(m[0].length).trim() } : { medida: '', resto: d };
 }
 
+const IMG_SERVICIO = 'img/productos/servicio-llaves.webp';
+
 // Miniatura PNG de la foto (PDFKit no lee WebP). null si no hay.
 async function miniatura(url) {
   try {
     if (!url) return null;
     const archivo = decodeURIComponent(path.basename(url.split('?')[0]));
-    const origen = url.startsWith('/img/productos/') ? path.join(PRODUCTOS, archivo) : path.join(config.TIRES_DIR, archivo);
+    const origen = url.replace(/^\//, '').startsWith('img/productos/') ? path.join(PRODUCTOS, archivo) : path.join(config.TIRES_DIR, archivo);
     if (!fs.existsSync(origen)) return null;
     return await sharp(origen, { limitInputPixels: false }).resize(120, 120, { fit: 'contain', background: '#ffffff' }).flatten({ background: '#ffffff' }).png().toBuffer();
   } catch { return null; }
@@ -48,8 +50,9 @@ async function miniatura(url) {
  */
 async function generarPdf(c, extra = {}) {
   const articulos = extra.articulos || new Map();
-  // Los servicios no llevan clave ni foto.
+  // Los servicios no son artículos: llevan la imagen genérica de servicio.
   const fotos = new Map(await Promise.all(c.lineas.filter(l => l.tipo !== 'servicio').map(async l => [l.clave, await miniatura(articulos.get(l.clave)?.imagen)])));
+  const fotoServicio = c.lineas.some(l => l.tipo === 'servicio') ? await miniatura(IMG_SERVICIO) : null;
 
   return new Promise((resolve, reject) => {
     const doc = new PDFDocument({ size: 'LETTER', margins: { top: 36, bottom: 40, left: 36, right: 36 }, bufferPages: true,
@@ -171,8 +174,8 @@ async function generarPdf(c, extra = {}) {
         if (y + alto > ABAJO - 20) { doc.addPage(); y = 40; encabezadoTabla(); }
         if (n++ % 2) doc.rect(X, y, W, alto).fill(FONDO);
         let x = X;
-        const foto = servicio ? null : fotos.get(l.clave);
-        if (foto) doc.image(foto, x + 5, y + 6, { fit: [36, 36], align: 'center', valign: 'center' });
+        const foto = servicio ? fotoServicio : fotos.get(l.clave);
+        if (foto) doc.image(foto, x + 5, y + (servicio ? 4 : 6), { fit: servicio ? [26, 26] : [36, 36], align: 'center', valign: 'center' });
         x += cols[0].w;
         if (servicio) {
           doc.font('Helvetica-Bold').fontSize(9.5).fillColor(TINTA)

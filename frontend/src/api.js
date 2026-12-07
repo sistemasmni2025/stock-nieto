@@ -9,7 +9,7 @@ async function pedir(url, opciones = {}) {
   let datos = null
   try { datos = await r.json() } catch { /* respuesta sin cuerpo */ }
   // Sesión perdida: avisa a la ventana. La consulta de arranque (/api/auth/yo, con cualquier motivo de 401) y el login no cuentan.
-  if (r.status === 401 && datos?.motivo && !url.startsWith('/api/auth/login') && !url.startsWith('/api/auth/yo')) {
+  if (r.status === 401 && datos?.motivo && !url.startsWith('api/auth/login') && !url.startsWith('api/auth/yo')) {
     window.dispatchEvent(new CustomEvent('sn:sesion-perdida', { detail: { motivo: datos.motivo, error: datos.error } }))
   }
   if (!r.ok && r.status !== 409) {
@@ -27,46 +27,47 @@ const json = (method, cuerpo) => ({ method, headers: { 'Content-Type': 'applicat
 const qs = (p) => new URLSearchParams(Object.entries(p).filter(([, v]) => v !== undefined && v !== null && v !== '')).toString()
 
 export const api = {
-  login: (clave, password) => pedir('/api/auth/login', json('POST', { clave, password })),
-  logout: () => pedir('/api/auth/logout', json('POST')),
-  yo: () => pedir('/api/auth/yo'),
-  cambiarPassword: (actual, nueva) => pedir('/api/auth/password', json('POST', { actual, nueva })),
-  elegirSucursal: (sucursalId) => pedir('/api/auth/sucursal', json('POST', { sucursalId })),
-  guardarPerfil: (perfil) => pedir('/api/auth/perfil', json('PUT', perfil)),
-  usuarios: (p) => pedir('/api/usuarios?' + qs(p || {})),
-  crearUsuario: (d) => pedir('/api/usuarios', json('POST', d)),
-  editarUsuario: (id, d) => pedir(`/api/usuarios/${id}`, json('PUT', d)),
-  temporal: (id) => pedir(`/api/usuarios/${id}/password-temporal`, json('POST')),
-  temporalSucursal: (sucursalId, incluirConContrasena) => pedir('/api/usuarios/password-temporal-sucursal', json('POST', { sucursalId, incluirConContrasena })),
-  bitacora: (p) => pedir('/api/usuarios/bitacora?' + qs(p || {})),
-  catalogos: () => pedir('/api/catalogos'),
-  buscar: (p, signal) => pedir('/api/articulos?' + qs(p), { signal }),
-  detalle: (cve, p, signal) => pedir(`/api/articulos/${encodeURIComponent(cve)}?` + qs(p), { signal }),
-  opcionesVC: () => pedir('/api/ventas-caidas/opciones'),
-  registrarVC: (cuerpo) => pedir('/api/ventas-caidas', {
+  login: (clave, password) => pedir('api/auth/login', json('POST', { clave, password })),
+  logout: () => pedir('api/auth/logout', json('POST')),
+  yo: () => pedir('api/auth/yo'),
+  cambiarPassword: (actual, nueva) => pedir('api/auth/password', json('POST', { actual, nueva })),
+  elegirSucursal: (sucursalId) => pedir('api/auth/sucursal', json('POST', { sucursalId })),
+  guardarPerfil: (perfil) => pedir('api/auth/perfil', json('PUT', perfil)),
+  usuarios: (p) => pedir('api/usuarios?' + qs(p || {})),
+  crearUsuario: (d) => pedir('api/usuarios', json('POST', d)),
+  editarUsuario: (id, d) => pedir(`api/usuarios/${id}`, json('PUT', d)),
+  temporal: (id) => pedir(`api/usuarios/${id}/password-temporal`, json('POST')),
+  temporalSucursal: (sucursalId, incluirConContrasena) => pedir('api/usuarios/password-temporal-sucursal', json('POST', { sucursalId, incluirConContrasena })),
+  bitacora: (p) => pedir('api/usuarios/bitacora?' + qs(p || {})),
+  catalogos: () => pedir('api/catalogos'),
+  buscar: (p, signal) => pedir('api/articulos?' + qs(p), { signal }),
+  detalle: (cve, p, signal) => pedir(`api/articulos/${encodeURIComponent(cve)}?` + qs(p), { signal }),
+  opcionesVC: () => pedir('api/ventas-caidas/opciones'),
+  registrarVC: (cuerpo) => pedir('api/ventas-caidas', {
     method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(cuerpo),
   }),
-  urlExport: (p) => '/api/export.xlsx?' + qs(p),
-  clientesERP: (q, signal) => pedir('/api/erp/clientes?' + qs({ q }), { signal }),
-  vehiculosERP: (clave) => pedir(`/api/erp/clientes/${encodeURIComponent(clave)}/vehiculos`),
-  calcularCotizacion: (cuerpo, signal) => pedir('/api/cotizaciones/calcular', {
+  urlExport: (p) => 'api/export.xlsx?' + qs(p),
+  servicios: () => pedir('api/servicios'),
+  clientesERP: (q, signal) => pedir('api/erp/clientes?' + qs({ q }), { signal }),
+  vehiculosERP: (clave) => pedir(`api/erp/clientes/${encodeURIComponent(clave)}/vehiculos`),
+  calcularCotizacion: (cuerpo, signal) => pedir('api/cotizaciones/calcular', {
     method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(cuerpo), signal,
   }),
-  guardarCotizacion: (cuerpo) => pedir(cuerpo.id ? `/api/cotizaciones/${cuerpo.id}` : '/api/cotizaciones', {
+  guardarCotizacion: (cuerpo) => pedir(cuerpo.id ? `api/cotizaciones/${cuerpo.id}` : 'api/cotizaciones', {
     method: cuerpo.id ? 'PUT' : 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(cuerpo),
   }),
-  cotizaciones: (p) => pedir('/api/cotizaciones?' + qs(p)),
-  cotizacion: (id) => pedir(`/api/cotizaciones/${id}`),
-  enviarCotizacion: (id, cuerpo) => pedir(`/api/cotizaciones/${id}/correo`, {
+  cotizaciones: (p) => pedir('api/cotizaciones?' + qs(p)),
+  cotizacion: (id) => pedir(`api/cotizaciones/${id}`),
+  enviarCotizacion: (id, cuerpo) => pedir(`api/cotizaciones/${id}/correo`, {
     method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(cuerpo),
   }),
-  autorizarCotizacion: (id) => pedir(`/api/cotizaciones/${id}/autorizar`, json('POST')),
-  urlPdfCotizacion: (id) => `/api/cotizaciones/${id}/pdf`,
-  descartarCotizacion: (id, motivo) => pedir(`/api/cotizaciones/${id}/descartar`, {
+  autorizarCotizacion: (id) => pedir(`api/cotizaciones/${id}/autorizar`, json('POST')),
+  urlPdfCotizacion: (id) => `api/cotizaciones/${id}/pdf`,
+  descartarCotizacion: (id, motivo) => pedir(`api/cotizaciones/${id}/descartar`, {
     method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ motivo }),
   }),
-  urlFicha: (cve) => `/api/ficha/${encodeURIComponent(cve)}`,
-  urlCampana: (url) => '/api/campana-pdf?' + qs({ url }),
+  urlFicha: (cve) => `api/ficha/${encodeURIComponent(cve)}`,
+  urlCampana: (url) => 'api/campana-pdf?' + qs({ url }),
 }
 
 export const dinero = (n) => '$' + (Number(n) || 0).toLocaleString('es-MX', { minimumFractionDigits: 2, maximumFractionDigits: 2 })

@@ -28,8 +28,8 @@ function Renglon({ a, sucursal, seleccionado, onSel, onAgregarCot, enCot, conCod
         {(p.descuento > 0 || p.promocion > 0) && <div className="l">{dinero(p.lista * (p.iva > 0 ? 1.16 : 1))}</div>}
         <div className="n">{dinero(p.pneto)}</div>
         {p.usd && <div className="usd">Dlls.</div>}
-        <button type="button" className={'mas-cot' + (enCot(a.clave) ? ' en' : '')} title="Agregar a cotización"
-          onClick={(e) => { e.stopPropagation(); onAgregarCot(a) }}><FilePlus2 />{enCot(a.clave) ? enCot(a.clave) : 'Cotizar'}</button>
+        {onAgregarCot && <button type="button" className={'mas-cot' + (enCot(a.clave) ? ' en' : '')} title="Agregar a cotización"
+          onClick={(e) => { e.stopPropagation(); onAgregarCot(a) }}><FilePlus2 />{enCot(a.clave) ? enCot(a.clave) : 'Cotizar'}</button>}
       </div>
     </div>
   )
@@ -66,7 +66,7 @@ function Grupo({ titulo: t, color, arts, ...resto }) {
 }
 
 export default function Mostrador({ resultado, estado, cambiar, catalogos, sel, setSel, detalle, cargandoDetalle, mostrarSinExist, setMostrarSinExist,
-  paginador, onVentaCaida, onMostrarCliente, onVerPdf, onVerImagenes, onAgregarCot, enCot }) {
+  paginador, onVentaCaida, onMostrarCliente, onVerPdf, onVerImagenes, onAgregarCot, sucCotiza, enCot }) {
   const { articulos, total } = resultado
   const suc = estado.sucursal
   const nomSuc = catalogos.sucursales.find(s => s.clave === suc)?.nombre || suc
@@ -86,7 +86,7 @@ export default function Mostrador({ resultado, estado, cambiar, catalogos, sel, 
   const ocultarSin = estado.conExistencia && !mostrarSinExist
   return (
     <Contenido {...{ articulos, total, aqui, otras, sin, nomSuc, suc, ocultarSin, estado, cambiar, catalogos, sel, setSel, detalle, cargandoDetalle,
-      setMostrarSinExist, paginador, onVentaCaida, onMostrarCliente, onVerPdf, onVerImagenes, onAgregarCot, enCot }} />
+      setMostrarSinExist, paginador, onVentaCaida, onMostrarCliente, onVerPdf, onVerImagenes, onAgregarCot, sucCotiza, enCot }} />
   )
 }
 
@@ -94,7 +94,7 @@ export default function Mostrador({ resultado, estado, cambiar, catalogos, sel, 
 // de la lista solo cuando el usuario toca una llanta.
 const ANGOSTA = '(max-width: 1100px)'
 function Contenido({ articulos, total, aqui, otras, sin, nomSuc, suc, ocultarSin, estado, cambiar, catalogos, sel, setSel, detalle, cargandoDetalle,
-  setMostrarSinExist, paginador, onVentaCaida, onMostrarCliente, onVerPdf, onVerImagenes, onAgregarCot, enCot }) {
+  setMostrarSinExist, paginador, onVentaCaida, onMostrarCliente, onVerPdf, onVerImagenes, onAgregarCot, sucCotiza, enCot }) {
   const [hoja, setHoja] = useState(false)
   const elegir = (clave) => { setSel(clave); setHoja(true) }
   useEffect(() => {
@@ -117,6 +117,12 @@ function Contenido({ articulos, total, aqui, otras, sin, nomSuc, suc, ocultarSin
           </select>
         </div>
         <PreciosPara estado={estado} cambiar={cambiar} catalogos={catalogos} />
+        {sucCotiza && (
+          <div className="warnbox otra-suc">
+            <span>Estás consultando {nomSuc}. Para cotizar regresa a tu sucursal: los precios de la cotización son los de {sucCotiza.nombre}.</span>
+            <button className="btn" onClick={() => cambiar({ sucursal: sucCotiza.clave })}>Volver a {sucCotiza.nombre}</button>
+          </div>
+        )}
         <Grupo titulo={`Disponible en ${nomSuc}`} color="var(--ok)" arts={aqui} estado={estado} sucursal={suc} sel={sel} onSel={elegir} onAgregarCot={onAgregarCot} enCot={enCot} />
         <Grupo titulo="Disponible en otras sucursales" color="var(--warn)" arts={otras} estado={estado} sucursal={suc} sel={sel} onSel={elegir} onAgregarCot={onAgregarCot} enCot={enCot} />
         {ocultarSin

@@ -47,3 +47,16 @@ test('con existencia solo trae artículos con stock o en proceso', async (t) => 
   if (!r) return;
   assert.ok(r.articulos.every(a => a.totalRed > 0 || a.enProceso > 0));
 });
+
+test('imagen por tipo: válvula, parche y químicos con su imagen, no la genérica', () => {
+  const { imagenTipo } = require('../articulos');
+  const img = (Descripcion, grunom = 'ACCESORIOS LLANTEROS') => imagenTipo({ Descripcion, grunom, almancho: 0, almrin: 0 });
+  assert.strictEqual(img('TR-418 VALVULA P/AUTO LARGA'), 'img/productos/valvula.webp');
+  assert.strictEqual(img('VÁLVULA TR-573 CAMIÓN 4 3/8'), 'img/productos/valvula.webp');
+  assert.strictEqual(img('TAPON PLASTICO P/VALVULA STD'), 'img/productos/valvula.webp');
+  assert.strictEqual(img('PARCHE PARA CAMARA #1'), 'img/productos/parche.webp');   // no es cámara
+  assert.strictEqual(img('PLUG & PATCH 3/48 I'), 'img/productos/parche.webp');
+  assert.strictEqual(img('CEMENTO VERMAR LIGHT 1/2 LT'), 'img/productos/aceite.webp');
+  assert.strictEqual(img('CONTRAPESO CAMION 4 OZ'), 'img/productos/plomo.webp');
+  assert.strictEqual(img('LAINA LC-16'), 'img/productos/generico.webp');
+});

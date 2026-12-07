@@ -91,7 +91,7 @@ function Tarjeta({ a, estado, catalogos, max, desact, onBuscar, onVentaCaida, on
                   <div key={r.sucursal} className="rc">
                     <div className="rt"><span>{r.nombre}</span><span className={r.stock ? 'hay' : ''}>{r.stock} exist.</span></div>
                     <Rr t="Orden de venta" n={r.ov} />
-                    <Rr t="Orden de surtido" n={r.os} />
+                    <Rr t="Orden servicio" n={r.os} />
                     <Rr t="Virtual" n={r.virtual} />
                     <Rr t="Evidencias" n={r.evidencias} />
                     <Rr t="Proceso de recepción" n={r.recepcion} />

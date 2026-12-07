@@ -1,10 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { ArrowLeft, Ban, Building2, FileText, Mail, Minus, Plus, Presentation, Save, Search, ShieldCheck, ShoppingBag, Trash2, UserX, X } from 'lucide-react'
+import { ArrowLeft, Ban, Building2, Car, FileText, Mail, Minus, Plus, Presentation, Save, Search, ShieldCheck, ShoppingBag, Trash2, TriangleAlert, UserRound, UserX, X } from 'lucide-react'
 import { api, dinero, mensaje409 } from '../api'
 import { useSesion } from '../sesion'
 import { Foto, StatusPill, titulo } from './comun'
 import { SIN_CLIENTE } from '../cotizacionEstado'
 
+const IMG_SERVICIO = 'img/productos/servicio-llaves.webp'
 const pct = (n) => `${Number(n || 0).toFixed(2)}%`
 
 const ETIQ_FUENTE = { erp: 'del ERP', base: 'de la base', manual: 'modificadas por el asesor', mostrador: 'de mostrador' }
@@ -48,8 +49,8 @@ function SelectorCliente({ cot, cambiar, nomSuc, catalogos }) {
 
   const c = cot.cliente
   return (
-    <section className="cz-card">
-      <h3><span className="paso">2</span>Cliente</h3>
+    <div className="cz-bloque">
+      <h3><UserRound className="ic-18" />Cliente</h3>
       {c ? (
         <div className="cz-cliente">
           <div className="cz-cli-top">
@@ -69,13 +70,13 @@ function SelectorCliente({ cot, cambiar, nomSuc, catalogos }) {
         </div>
       ) : (
         <>
-          <div className="qbox chica"><Search className="ic-18" />
-            <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Nombre, RFC o clave del cliente" aria-label="Buscar cliente" autoFocus />
-          </div>
-          <div className="cz-cli-opc">
+          <div className="cz-cli-busca">
+            <div className="qbox chica"><Search className="ic-18" />
+              <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Nombre, RFC o clave del cliente" aria-label="Buscar cliente" autoFocus />
+            </div>
             <button className="btn" onClick={mostrador}><UserX />Cliente de mostrador</button>
           </div>
-          {!res && !cargando && <div className="d-meta" style={{ marginTop: 6 }}>Busca al cliente para traer sus condiciones del ERP de tu sucursal. Si no está registrado o no quiere dar datos, usa "Cliente de mostrador".</div>}
+          {!res && !cargando && <div className="d-meta" style={{ marginTop: 6 }}>Trae las condiciones del ERP de tu sucursal. Si no está registrado o no quiere dar datos, usa "Cliente de mostrador".</div>}
           {error && <div className="callout bad" style={{ marginTop: 8 }}><span>{error}</span></div>}
           {cargando && <div className="skel" style={{ height: 60, marginTop: 8 }} />}
           {res && !cargando && (
@@ -125,7 +126,7 @@ function SelectorCliente({ cot, cambiar, nomSuc, catalogos }) {
         <input value={cot.notas} onChange={(e) => cambiar({ notas: e.target.value })} maxLength={500} placeholder="Opcional" />
       </label>
       </>}
-    </section>
+    </div>
   )
 }
 
@@ -143,8 +144,8 @@ function Vehiculo({ cot, cambiar }) {
   }, [clave])
   const v = cot.vehiculo
   return (
-    <section className="cz-card">
-      <h3><span className="paso">3</span>Vehículo</h3>
+    <div className="cz-bloque">
+      <h3><Car className="ic-18" />Vehículo</h3>
       {v ? (
         <div className="cz-cliente"><div className="cz-cli-top">
           <div><b>{[v.marca, v.modelo, v.anio || ''].filter(Boolean).join(' ')}</b><div className="d-meta">Placas {v.placas}{v.color ? `, ${v.color}` : ''}</div></div>
@@ -172,17 +173,41 @@ function Vehiculo({ cot, cambiar }) {
         <label className="fl">Kilometraje<input value={cot.km} inputMode="numeric" onChange={(e) => cambiar({ km: e.target.value.replace(/[^\d]/g, '').slice(0, 7) })} placeholder="Opcional" /></label>
         <label className="fl">Observaciones<input value={cot.observaciones} onChange={(e) => cambiar({ observaciones: e.target.value })} maxLength={500} placeholder="Económico, notas del vehículo" /></label>
       </div>
-    </section>
+    </div>
   )
 }
 
 // ---------- Agregar llantas, accesorios y servicios sin salir ----------
-function AgregarRapido({ cot, agregar, agregarServicio, sucursal }) {
-  const [modo, setModo] = useState('llantas')
+const MODOS = [['llantas', 'Llantas'], ['accesorios', 'Accesorios'], ['servicio', 'Servicio']]
+
+// Para buscar sin acentos ni mayúsculas.
+const norm = (t) => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase()
+const SRV_VACIO = { clave: '', descripcion: '', cantidad: 1, precio: '' }
+
+function AgregarRapido({ cot, agregar, agregarServicio, sucursal, modo }) {
   const [q, setQ] = useState('')
   const [res, setRes] = useState([])
-  const [srv, setSrv] = useState({ descripcion: '', cantidad: 1, precio: '' })
+  const [srv, setSrv] = useState(SRV_VACIO)
+  const [libre, setLibre] = useState(false)
+  const [catalogo, setCatalogo] = useState(null)
+  const [errCat, setErrCat] = useState('')
   const qd = useDebounce(q)
+  // El catálogo trae los precios de la sucursal de la sesión.
+  useEffect(() => { setCatalogo(null); setErrCat('') }, [sucursal])
+  useEffect(() => {
+    if (modo !== 'servicio' || catalogo) return
+    api.servicios().then(r => setCatalogo(r.servicios)).catch(e => { setErrCat(e.message); setCatalogo([]) })
+  }, [modo, catalogo])
+  const encontrados = useMemo(() => {
+    if (modo !== 'servicio' || !catalogo || !q.trim()) return []
+    const palabras = norm(q).split(/\s+/).filter(Boolean)
+    return catalogo.filter(s => palabras.every(w => norm(`${s.clave} ${s.descripcion} ${s.area || ''} ${s.tipo}`).includes(w))).slice(0, 12)
+  }, [modo, catalogo, q])
+  const elegirServicio = (s) => {
+    setQ('')
+    if (s.abierto) { setSrv({ ...SRV_VACIO, clave: s.clave, descripcion: s.descripcion }); setLibre(true); return }
+    agregarServicio({ clave: s.clave, descripcion: s.descripcion, cantidad: 1, precio: s.precio })
+  }
   useEffect(() => {
     if (modo === 'servicio' || qd.trim().length < 2) { setRes([]); return }
     const ctl = new AbortController()
@@ -190,25 +215,47 @@ function AgregarRapido({ cot, agregar, agregarServicio, sucursal }) {
       .then(r => setRes(r.articulos)).catch(() => {})
     return () => ctl.abort()
   }, [qd, modo, cot.categoria, cot.diasCredito, sucursal])
+  useEffect(() => { setQ(''); setRes([]); setLibre(false) }, [modo])
   const okSrv = srv.descripcion.trim() && Number(srv.precio) > 0 && Number(srv.cantidad) >= 1
   return (
     <div className="cz-agregar">
-      <div className="cz-modos" role="tablist">
-        {[['llantas', 'Llantas'], ['accesorios', 'Accesorios'], ['servicio', 'Servicio']].map(([v, n]) =>
-          <button key={v} role="tab" aria-selected={modo === v} className={modo === v ? 'on' : ''} onClick={() => { setModo(v); setQ(''); setRes([]) }}>{n}</button>)}
-      </div>
-      {modo !== 'servicio' ? (
+      {modo !== 'servicio' || !libre ? (
         <div className="qbox chica"><Plus className="ic-18" />
-          <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={modo === 'accesorios' ? 'Agregar accesorio: válvula, parche, clave…' : 'Agregar llanta: medida, clave o modelo'} aria-label={modo === 'accesorios' ? 'Agregar accesorio' : 'Agregar llanta'} />
+          <input value={q} onChange={(e) => setQ(e.target.value)}
+            placeholder={modo === 'servicio' ? 'Agregar servicio o paquete: alineación, balanceo, servicio mayor…' : modo === 'accesorios' ? 'Agregar accesorio: válvula, parche, clave…' : 'Agregar llanta: medida, clave o modelo'}
+            aria-label={modo === 'servicio' ? 'Agregar servicio' : modo === 'accesorios' ? 'Agregar accesorio' : 'Agregar llanta'} />
         </div>
       ) : (
         <div className="cz-servicio">
-          <input value={srv.descripcion} maxLength={100} onChange={(e) => setSrv({ ...srv, descripcion: e.target.value })} placeholder="Servicio: balanceo, montaje, alineación…" aria-label="Descripción del servicio" />
+          <input value={srv.descripcion} maxLength={100} onChange={(e) => setSrv({ ...srv, descripcion: e.target.value })} placeholder="Servicio: balanceo, montaje, alineación…" aria-label="Descripción del servicio" autoFocus />
           <input value={srv.cantidad} inputMode="numeric" onChange={(e) => setSrv({ ...srv, cantidad: e.target.value.replace(/\D/g, '') })} aria-label="Cantidad" />
           <input value={srv.precio} inputMode="decimal" onChange={(e) => setSrv({ ...srv, precio: e.target.value.replace(/[^\d.]/g, '') })} placeholder="Precio sin IVA" aria-label="Precio sin IVA" />
-          <button className="btn blue" disabled={!okSrv} onClick={() => { agregarServicio({ descripcion: srv.descripcion.trim(), cantidad: parseInt(srv.cantidad, 10), precio: Math.round(Number(srv.precio) * 100) / 100 }); setSrv({ descripcion: '', cantidad: 1, precio: '' }) }}><Plus />Agregar</button>
-          <span className="d-meta">Precio capturado por el asesor (provisional, sin catálogo).</span>
+          <button className="btn blue" disabled={!okSrv} onClick={() => { agregarServicio({ clave: srv.clave, descripcion: srv.descripcion.trim(), cantidad: parseInt(srv.cantidad, 10), precio: Math.round(Number(srv.precio) * 100) / 100 }); setSrv(SRV_VACIO); setLibre(false) }}><Plus />Agregar</button>
+          <span className="d-meta">{srv.clave ? `${srv.clave}: precio abierto, escríbelo sin IVA.` : 'Servicio fuera del catálogo: precio capturado por el asesor, sin IVA.'}{' '}
+            <button className="more" onClick={() => { setSrv(SRV_VACIO); setLibre(false) }}>Volver al catálogo</button></span>
         </div>
+      )}
+      {modo === 'servicio' && !libre && (
+        <div className="d-meta cz-srv-pie">
+          {errCat ? <span className="falta">No se pudo cargar el catálogo: {errCat}</span>
+            : catalogo && !catalogo.length ? 'Tu sucursal no tiene servicios en el catálogo.'
+            : 'Precios sin IVA del catálogo de servicios de tu sucursal.'}{' '}
+          <button className="more" onClick={() => { setSrv(SRV_VACIO); setLibre(true) }}>Servicio que no está en el catálogo</button>
+        </div>
+      )}
+      {encontrados.length > 0 && (
+        <div className="cz-resultados flota">
+          {encontrados.map(s => (
+            <button key={s.clave} className="cz-res fila" onClick={() => elegirServicio(s)}>
+              <span className="tag">{s.tipo === 'paquete' ? 'Paquete' : s.area || 'Servicio'}</span>
+              <span><b>{s.descripcion}</b><br /><span className="d-meta">{s.clave}{s.incluye?.length ? `, incluye ${s.incluye.map(x => `${x.cantidad > 1 ? x.cantidad + ' ' : ''}${x.descripcion.toLowerCase()}`).join(', ')}` : ''}</span></span>
+              <b>{s.abierto ? 'Precio abierto' : dinero(s.precio)}</b>
+            </button>
+          ))}
+        </div>
+      )}
+      {modo === 'servicio' && catalogo && q.trim() && !encontrados.length && (
+        <div className="d-meta" style={{ marginTop: 6 }}>Sin resultados en el catálogo. Usa "Servicio que no está en el catálogo".</div>
       )}
       {res.length > 0 && (
         <div className="cz-resultados flota">
@@ -254,12 +301,13 @@ function PantallaCotizador({ cotiz, catalogos, preciosPara, onVolver, onMisCotiz
   const [correo, setCorreo] = useState(false)
   const [cliente, setCliente] = useState(false)
   const [confirmar, setConfirmar] = useState(null)   // 'descartar' | 'nueva'
+  const [modo, setModo] = useState('llantas')
   const descartada = cot.estado === 'cancelada'
   const porAutorizar = cot.especial && !cot.auditoria?.autorizada
 
   // Partidas tal como las recibe el servidor: los servicios llevan descripción y precio; los artículos, clave.
   const partidasApi = () => cot.partidas.map(p => (p.tipo === 'servicio'
-    ? { tipo: 'servicio', descripcion: p.descripcion, cantidad: p.cantidad, precio: p.precio }
+    ? { tipo: 'servicio', clave: p.clave, descripcion: p.descripcion, cantidad: p.cantidad, precio: p.precio }
     : { tipo: p.tipo, clave: p.clave, cantidad: p.cantidad }))
   const firma = useMemo(() => JSON.stringify([cot.partidas.map(p => [p.tipo, p.clave, p.descripcion, p.cantidad, p.precio]), cot.categoria, cot.diasCredito, sucursal]), [cot.partidas, cot.categoria, cot.diasCredito, sucursal])
   useEffect(() => {
@@ -324,6 +372,7 @@ function PantallaCotizador({ cotiz, catalogos, preciosPara, onVolver, onMisCotiz
         <div className="cz-titulo">
           <h2>{cot.folio ? `Cotización ${cot.folio}` : 'Nueva cotización'}{descartada ? <span className="tag out" style={{ marginLeft: 8 }}>Descartada</span> : sinGuardar && <span className="tag warn" style={{ marginLeft: 8 }}>Cambios sin guardar</span>}</h2>
           <span className="d-meta">Sucursal {nomSuc}, cotiza {quien}</span>
+          {!cot.id && !suc?.clavePiso && <span className="cz-aviso"><TriangleAlert />Sin clave de asesor de piso en esta sucursal; pídele al administrador que la registre.</span>}
         </div>
         <div className="cz-barra-der">
           <button className="btn" onClick={onMisCotizaciones}><FileText />Mis cotizaciones</button>
@@ -351,12 +400,26 @@ function PantallaCotizador({ cotiz, catalogos, preciosPara, onVolver, onMisCotiz
         </div>
       )}
       <div className="cz-grid">
-        <div>
+        <div className="cz-main">
+          <section className={'cz-card cz-quien' + (cot.cliente ? ' dos' : '')}>
+            <SelectorCliente cot={cot} cambiar={cambiar} nomSuc={nomSuc} catalogos={catalogos} />
+            {cot.cliente && <Vehiculo cot={cot} cambiar={cambiar} />}
+          </section>
+
           <section className="cz-card">
-            <h3><ShoppingBag className="ic-18" />Partidas cotizadas <span className="c">{cot.partidas.length}</span></h3>
-            <AgregarRapido cot={cot} agregar={agregar} agregarServicio={agregarServicio} sucursal={sucursal} />
+            <div className="cz-cab">
+              <h3><ShoppingBag className="ic-18" />Partidas <span className="c">{cot.partidas.length}</span></h3>
+              <div className="cz-modos" role="tablist" aria-label="Qué agregar">
+                {MODOS.map(([v, n]) => <button key={v} role="tab" aria-selected={modo === v} className={modo === v ? 'on' : ''} onClick={() => setModo(v)}>{n}</button>)}
+              </div>
+            </div>
+            <AgregarRapido cot={cot} agregar={agregar} agregarServicio={agregarServicio} sucursal={sucursal} modo={modo} />
             {cot.partidas.length === 0 ? (
-              <div className="empty" style={{ padding: 30 }}>Aún no hay partidas. Agrégalas aquí arriba o desde Mostrador con "Agregar a cotización".</div>
+              <div className="cz-vacio">
+                <ShoppingBag />
+                <b>Aún no hay partidas</b>
+                <span>Busca arriba por medida, clave o modelo, o usa "Agregar a cotización" desde Mostrador.</span>
+              </div>
             ) : (
               <table className="cz-tabla partidas">
                 <thead><tr><th /><th className="l">Concepto</th><th>Existencia</th><th>Cantidad</th><th>P. lista</th><th>Desc.</th><th>Promo.</th><th>% NC</th><th>P. neto</th><th>Importe</th><th /></tr></thead>
@@ -368,8 +431,8 @@ function PantallaCotizador({ cotiz, catalogos, preciosPara, onVolver, onMisCotiz
                     const falta = !srv && l && l.existenciaSucursal < p.cantidad
                     return (
                       <tr key={p.id}>
-                        <td>{srv ? null : <Foto src={l?.imagen || p.imagen} className="mini" tam={16} />}</td>
-                        <td className="l">{srv ? <><span className="tag">Servicio</span> {p.descripcion}</> : <><b>{medida}</b> {nombre}</>}
+                        <td><Foto src={srv ? IMG_SERVICIO : l?.imagen || p.imagen} className="mini" tam={16} /></td>
+                        <td className="l">{srv ? <><span className="tag">Servicio</span> {l?.descripcion || p.descripcion}{p.clave && <div className="d-meta">{p.clave}</div>}</> : <><b>{medida}</b> {nombre}</>}
                           {!srv && <div className="d-meta">{p.clave}{l?.mspn ? `, N. parte ${l.mspn}` : ''}{l?.grupo?.clave ? `, grupo ${l.grupo.clave}` : ''} {l && <StatusPill s={l.status} />}</div>}</td>
                         <td>{srv ? '—' : l ? <span className={falta ? 'falta' : ''}>{l.existenciaSucursal} aquí<br /><span className="d-meta">{l.existenciaRed} red</span></span> : '…'}</td>
                         <td>
@@ -397,16 +460,13 @@ function PantallaCotizador({ cotiz, catalogos, preciosPara, onVolver, onMisCotiz
         </div>
 
         <aside className="cz-lado">
-          <section className="cz-card">
-            <h3><span className="paso">1</span>Cotiza</h3>
-            <span className="cz-asesor">{quien}, sucursal {nomSuc}</span>
-            {!cot.id && !suc?.clavePiso && <div className="d-meta">Sin clave de asesor de piso en esta sucursal; pídele al administrador que la registre.</div>}
-          </section>
-
-          <SelectorCliente cot={cot} cambiar={cambiar} nomSuc={nomSuc} catalogos={catalogos} />
-          {cot.cliente && <Vehiculo cot={cot} cambiar={cambiar} />}
-
           <section className="cz-card cz-totales">
+            <h3>Resumen</h3>
+            <div className="cz-res-cli">
+              <span className="d-meta">Cliente</span>
+              <b>{cot.cliente ? cot.cliente.nombre : 'Sin elegir'}</b>
+              {cot.cliente && <span className="d-meta">{nomCat(cot.categoria)}, {nomCred(cot.diasCredito)}</span>}
+            </div>
             <div className="ladder">
               <span className="k">Piezas</span><span className="v">{t ? t.piezas : 0}</span>
               <span className="k">Subtotal</span><span className="v">{dinero(t?.subtotal)}</span>
@@ -419,11 +479,13 @@ function PantallaCotizador({ cotiz, catalogos, preciosPara, onVolver, onMisCotiz
               <button className="btn blue grande" disabled={guardando || !cot.partidas.length || descartada || !cot.cliente || (cot.especial && !cot.motivoCondiciones.trim())} onClick={guardar}><Save />{guardando ? 'Guardando…' : cot.id ? 'Guardar cambios' : 'Guardar cotización'}</button>
               <div className="cz-acc2">
                 <button className="btn" disabled={!cot.partidas.length || guardando || !cot.cliente} onClick={async () => { const c = await asegurarGuardada(); if (c) onVerPdf(`Cotización ${c.folio}`, api.urlPdfCotizacion(c.id), `${c.folio}.pdf`) }}><FileText />PDF</button>
-                <button className="btn" disabled={!cot.partidas.length || !calc} onClick={() => setCliente(true)}><Presentation />Mostrar al cliente</button>
-                <button className="btn" disabled={!cot.partidas.length || guardando || cot.cliente?.mostrador || !cot.cliente || descartada || porAutorizar} title={porAutorizar ? 'Condiciones especiales: requiere autorización antes de enviar' : undefined} onClick={async () => { const c = await asegurarGuardada(); if (c) setCorreo(true) }}><Mail />Enviar por correo</button>
+                <button className="btn" disabled={!cot.partidas.length || !calc} title="Mostrar al cliente" onClick={() => setCliente(true)}><Presentation />Mostrar</button>
+                <button className="btn" disabled={!cot.partidas.length || guardando || cot.cliente?.mostrador || !cot.cliente || descartada || porAutorizar} title={porAutorizar ? 'Condiciones especiales: requiere autorización antes de enviar' : 'Enviar por correo'} onClick={async () => { const c = await asegurarGuardada(); if (c) setCorreo(true) }}><Mail />Correo</button>
               </div>
-              <button className="btn vender" disabled title="Pendiente: definir el procedimiento de venta"><Building2 />Vender (pendiente de definir proceso)</button>
-              <button className="btn descartar" disabled={!cot.partidas.length || descartada} onClick={() => setConfirmar('descartar')}><Ban />Descartar cotización</button>
+              <div className="cz-acc3">
+                <button className="btn vender" disabled title="Pendiente: definir el procedimiento de venta"><Building2 />Vender</button>
+                <button className="btn descartar" disabled={!cot.partidas.length || descartada} onClick={() => setConfirmar('descartar')}><Ban />Descartar</button>
+              </div>
             </div>
           </section>
         </aside>
@@ -523,7 +585,7 @@ function MostrarCotizacion({ cot, calc, nombreSucursal, onCerrar }) {
   return (
     <div className="cust" role="dialog" aria-modal="true" aria-label="Cotización para el cliente">
       <header>
-        <img src="/img/logo_nieto.png" alt="Multillantas Nieto" />
+        <img src="img/logo_nieto.png" alt="Multillantas Nieto" />
         <button className="btn" onClick={onCerrar} autoFocus><X />Cerrar</button>
       </header>
       <div className="cust-cot">
@@ -537,7 +599,7 @@ function MostrarCotizacion({ cot, calc, nombreSucursal, onCerrar }) {
             const { medida, nombre } = srv ? { medida: 'Servicio', nombre: l.descripcion } : titulo(l)
             return (
               <div key={srv ? `s${i}` : l.clave} className="cc-item">
-                {srv ? <span /> : <Foto src={l.imagen} className="" t="media" tam={40} />}
+                <Foto src={srv ? IMG_SERVICIO : l.imagen} className="" t="media" tam={40} />
                 <div><div className="cc-med">{medida}</div><div className="cc-nom">{nombre}</div><div className="d-meta">{l.cantidad} {l.cantidad === 1 ? 'pieza' : 'piezas'} de {dinero(l.precio.pneto)}</div></div>
                 <div className="cc-imp">{dinero(l.importe)}</div>
               </div>

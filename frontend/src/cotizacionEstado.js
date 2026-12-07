@@ -54,7 +54,7 @@ export function useCotizacion(usuarioId, sucursalId) {
     else partidas.push({ id: idLocal(), tipo: t, clave: a.clave, cantidad, descripcion: a.descripcion, imagen: a.imagen })
     return { ...c, partidas }
   }), [])
-  const agregarServicio = useCallback((s) => setCot(c => ({ ...c, partidas: [...c.partidas, { id: idLocal(), tipo: 'servicio', descripcion: s.descripcion, cantidad: s.cantidad, precio: s.precio }] })), [])
+  const agregarServicio = useCallback((s) => setCot(c => ({ ...c, partidas: [...c.partidas, { id: idLocal(), tipo: 'servicio', clave: s.clave || '', descripcion: s.descripcion, cantidad: s.cantidad, precio: s.precio }] })), [])
   const cambiarPartida = useCallback((id, cambios) => setCot(c => ({ ...c, partidas: c.partidas.map(p => (p.id === id ? { ...p, ...cambios } : p)) })), [])
   const cambiarCantidad = useCallback((id, cantidad) => cambiarPartida(id, { cantidad: Math.max(1, Math.min(9999, cantidad || 1)) }), [cambiarPartida])
   const quitar = useCallback((id) => setCot(c => ({ ...c, partidas: c.partidas.filter(p => p.id !== id) })), [])

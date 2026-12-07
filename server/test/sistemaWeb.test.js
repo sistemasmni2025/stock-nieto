@@ -31,7 +31,8 @@ before(async () => {
   try {
     await migrar({ log: () => {} });
     await db.escribirLocal("DELETE FROM sn_usuario WHERE clave = 'PRUEBA_SWEB'");
-    id = (await u.crearUsuario({ clave: 'prueba_sweb', nombre: 'Prueba', rol: 'asesor', sucursales: [{ sucursalId: 9999 }] }, 0)).usuario.id;
+    // Sucursal 9998: la 9999 la usa temporalSucursal.test (corren en paralelo).
+    id = (await u.crearUsuario({ clave: 'prueba_sweb', nombre: 'Prueba', rol: 'asesor', sucursales: [{ sucursalId: 9998 }] }, 0)).usuario.id;
   } catch (e) { ok = false; }
 });
 after(async () => {
@@ -55,4 +56,52 @@ test('asesor: entra si Sistema Web acepta, 401 si rechaza, 503 si no responde; s
   assert.strictEqual((await u.iniciarSesion({ clave: 'prueba_sweb', password: 'buena' })).estado, 503);
   assert.strictEqual((await u.asignarTemporal(id, 0, {})).estado, 400);
   assert.strictEqual((await u.cambiarPassword(id, 'x', 'Nueva.2026', {})).estado, 400);
+});
+
+test('patio: la sucursal sale del nombre de la cuenta', () => {
+  const l = [{ id: 1, clave: 'QRO', nombre: 'Querétaro' }, { id: 2, clave: 'CEL', nombre: 'Celaya' }, { id: 16, clave: 'BQRO', nombre: 'Bodega Querétaro' }];
+  assert.strictEqual(u.sucursalDePatio('PATIOCEL', l).id, 2);
+  assert.strictEqual(u.sucursalDePatio('PATIOQUERETARO', l).id, 1);
+  assert.strictEqual(u.sucursalDePatio('PATIO_QRO', l).id, 1);
+  assert.strictEqual(u.sucursalDePatio('PATIOCELAYA', l).id, 2);
+  assert.strictEqual(u.sucursalDePatio('PATIOXYZ', l), null);
+  assert.strictEqual(u.sucursalDePatio('CTOVAR', l), null);
+});
+
+test('asesor del ERP: sus sucursales por la clave; ambigua o ausente = []', async () => {
+  const { sucursalesErpDe } = require('../auth/asesoresErp');
+  const erp = { 3: [{ clave: 29, nombre: 'CRISTIAN TOVAR LOPEZ' }, { clave: 5, nombre: 'JUAN PEREZ' }], 4: [{ clave: 7, nombre: 'JOSE PEREZ' }] };
+  const asesoresDe = async (id) => erp[id] || [];
+  assert.deepStrictEqual(await sucursalesErpDe('CTOVAR', { asesoresDe, ids: [3, 4] }), [{ sucursalId: 3, clavePiso: 29 }]);
+  assert.deepStrictEqual(await sucursalesErpDe('JPEREZ', { asesoresDe, ids: [3, 4] }), []);   // dos personas
+  assert.deepStrictEqual(await sucursalesErpDe('NADIE', { asesoresDe, ids: [3, 4] }), []);
+});
+
+test('alta automática: patio entra y se crea; quien no es asesor ni patio no llega a Sistema Web', async (t) => {
+  if (!ok) return t.skip('sin base local');
+  const { sucursales } = require('../catalogos');
+  const suc = (await sucursales())[0];
+  const clave = 'PATIO' + suc.clave;
+  const limpiar = async () => {
+    for (const { id: x } of await db.escribirLocal('SELECT id FROM sn_usuario WHERE clave = ?', [clave])) {
+      for (const tb of ['sn_sesion', 'sn_usuario_sucursal', 'sn_bitacora_acceso']) await db.escribirLocal(`DELETE FROM ${tb} WHERE usuario_id = ?`, [x]);
+      await db.escribirLocal('DELETE FROM sn_usuario WHERE id = ?', [x]);
+    }
+    await db.escribirLocal("DELETE FROM sn_bitacora_acceso WHERE clave IN (?, 'PRUEBA_NOASESOR')", [clave]);
+  };
+  await limpiar();
+  try {
+    let llamadas = 0;
+    sistemaWeb.validar = async (cl, p) => { llamadas++; return p === 'buena'; };
+    assert.strictEqual((await u.iniciarSesion({ clave: 'prueba_noasesor', password: 'buena' })).estado, 401);
+    assert.strictEqual(llamadas, 0);
+    assert.strictEqual((await u.iniciarSesion({ clave, password: 'mala' })).estado, 401);
+    assert.strictEqual((await db.escribirLocal('SELECT id FROM sn_usuario WHERE clave = ?', [clave])).length, 0);
+    const r = await u.iniciarSesion({ clave: clave.toLowerCase(), password: 'buena' });
+    assert.strictEqual(r.estado, 200);
+    assert.strictEqual(r.usuario.rol, 'asesor');
+    assert.deepStrictEqual(r.usuario.sucursales, [{ sucursalId: suc.id, clavePiso: null }]);
+    assert.strictEqual(r.sucursalId, suc.id);
+    assert.strictEqual((await u.iniciarSesion({ clave, password: 'buena' })).estado, 200);   // ya existe: entra normal
+  } finally { await limpiar(); }
 });

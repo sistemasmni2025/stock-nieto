@@ -9,6 +9,7 @@ const config = require('../config');
 
 const hashToken = (t) => crypto.createHash('sha256').update(String(t)).digest('hex');
 const txt = (v, n) => String(v == null ? '' : v).slice(0, n);
+const MAX_HORAS = 12;   // aunque se use sin parar, la sesión se renueva con login cada turno
 
 async function crear({ usuarioId, sucursalId = 0, ip = '', agente = '' }) {
   const r = await db.escribirLocal(
@@ -24,11 +25,11 @@ async function validar(token) {
   if (!token) return { motivo: 'sin_sesion' };
   const [f] = await db.escribirLocal(
     `SELECT id, usuario_id, sucursal_id, activa, motivo_cierre,
-            TIMESTAMPDIFF(SECOND, ultimo_uso, NOW()) AS inactivo
+            TIMESTAMPDIFF(SECOND, ultimo_uso, NOW()) AS inactivo, TIMESTAMPDIFF(HOUR, creada, NOW()) AS horas
      FROM sn_sesion WHERE token_hash = ?`, [hashToken(token)]);
   if (!f) return { motivo: 'sin_sesion' };
   if (!f.activa) return { motivo: f.motivo_cierre || 'sin_sesion' };
-  if (Number(f.inactivo) > config.SESION_INACTIVIDAD_MIN * 60) {
+  if (Number(f.inactivo) > config.SESION_INACTIVIDAD_MIN * 60 || Number(f.horas) >= MAX_HORAS) {
     await db.escribirLocal("UPDATE sn_sesion SET activa = 0, motivo_cierre = 'expirada' WHERE id = ?", [f.id]);
     return { motivo: 'expirada' };
   }

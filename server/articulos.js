@@ -134,22 +134,29 @@ async function indiceImagenes() {
 }
 
 // Artículos que no son llanta: imagen genérica por tipo (misma regla que Nieto 360°, DataGrid.jsx).
+// Mayúsculas sin acentos ("VÁLVULA" = "VALVULA").
+const sinAcentos = (t) => txt(t).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase();
 function imagenTipo(f) {
-  const d = (txt(f.Descripcion) + ' ' + txt(f.grunom)).toUpperCase();
+  const desc = sinAcentos(f.Descripcion);
+  const d = desc + ' ' + sinAcentos(f.grunom);
   let tipo = null;
-  if (d.includes('ACEITE') || d.includes('LUBRICANTE')) tipo = 'aceite';
+  // Primero lo más específico: "PARCHE PARA CAMARA" es parche y "TAPON P/VALVULA" va con válvulas.
+  if (/PARCHE|PATCH/.test(desc)) tipo = 'parche';
+  else if (/VALVULA|VALVE|TAPON|STEM /.test(desc)) tipo = 'valvula';
+  else if (d.includes('ACEITE') || d.includes('LUBRICANTE') ||
+    /LIMPIADOR|CEMENTO|SELLADOR|ADHESIVO|LIQUIDO|AFLOJATODO|AEROSOL|MAGIX|BUFFING|PINTURA|TRATAMIENTO|ALMOROL|SEALER|ARRANCADOR/.test(desc)) tipo = 'aceite';
   else if (d.includes('CAMARA') || d.includes('TUBO')) tipo = 'camara';
   else if (d.includes('PLOMO') || d.includes('CONTRAPESO') || d.includes('PESA')) tipo = 'plomo';
   else if (d.includes('BANDA') || d.includes('MULTI T') || txt(f.gruclas) === 'R') tipo = 'banda';
   else if (d.includes('CORBATA')) tipo = 'corbata';
   else if (d.includes('RIN ') || d.includes('RINES') || d.includes('RUEDA')) tipo = 'rin';
   else if (!(num(f.almancho) > 0 && num(f.almrin) > 0)) tipo = 'generico';   // sin medida: accesorio
-  return tipo ? `/img/productos/${tipo}.webp` : null;
+  return tipo ? `img/productos/${tipo}.webp` : null;
 }
 
 function imagenesDe(idx, clave, mspn) {
   const lista = idx[txt(clave).toUpperCase()] || idx[txt(mspn).toUpperCase()] || [];
-  return lista.map(f => '/img/llantas/' + encodeURIComponent(f));
+  return lista.map(f => 'img/llantas/' + encodeURIComponent(f));
 }
 
 // --------------------------------------------------------------------------
@@ -378,4 +385,4 @@ async function detalleArticulo(cve, params = {}) {
   return art;
 }
 
-module.exports = { buscarArticulos, todosLosArticulos, detalleArticulo, normalizarParams, armarConsulta, indiceImagenes };
+module.exports = { buscarArticulos, todosLosArticulos, detalleArticulo, normalizarParams, armarConsulta, indiceImagenes, imagenTipo };

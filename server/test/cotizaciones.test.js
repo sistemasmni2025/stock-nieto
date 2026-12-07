@@ -97,6 +97,7 @@ test('guarda, recalcula en servidor, lista y genera PDF (base local)', async (t)
     assert.strictEqual(c.lineas[0].precio.pneto, 3549.46);                // ignora el precio que manda el navegador
     assert.strictEqual(c.lineas[0].tipo, 'llanta');
     assert.strictEqual(c.lineas[1].tipo, 'servicio');
+    assert.strictEqual(c.auditoria.especiales, true);                    // servicio con precio libre: lo autoriza el gerente
     assert.strictEqual(c.usuarioId, 999100);
     assert.strictEqual(c.asesor.nombre, 'Prueba Cotizador');
     assert.strictEqual(c.sucursal, 'QRO');                                  // la de la sesión

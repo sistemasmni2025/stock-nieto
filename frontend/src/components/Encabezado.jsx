@@ -8,7 +8,7 @@ export default function Encabezado({ sincronizado, errorSync, vista, onVista, pi
   const opcion = (fn) => (e) => { e.currentTarget.closest('details')?.removeAttribute('open'); fn?.() }
   return (
     <header className="top"><div className="top-in">
-      <img src="/img/logo_nieto.png" alt="Multillantas Nieto" />
+      <img src="img/logo_nieto.png" alt="Multillantas Nieto" />
       <div className="prod"><b>Stock Nieto</b><span>Existencias y precios en vivo</span></div>
       <div className="sp" />
       <span className={'sync' + (errorSync ? ' err' : '')} title="Hora de la última consulta de existencias">

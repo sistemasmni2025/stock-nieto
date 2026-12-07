@@ -4,6 +4,11 @@ const cache = require('../cache');
 const { todosLosArticulos } = require('../articulos');
 const { sucursales, CATEGORIAS } = require('../catalogos');
 const { generarExcel } = require('../exportar');
+const { limitar } = require('../limite');
+
+const limiteExport = limitar({ max: 20, ventanaMin: 10, mensaje: 'Demasiadas exportaciones. Espera unos minutos.' });
+let enCurso = 0;
+const MAX_SIMULTANEOS = 2;   // cada export lee hasta 50 mil artículos de la base de producción
 
 // Descripciones de clase y marca que usa ExportarTodoExcel (catalogoclase / catalogomarca).
 const descripciones = () => cache.recordar('excelDesc', 600, async () => {
@@ -17,7 +22,9 @@ const descripciones = () => cache.recordar('excelDesc', 600, async () => {
 
 module.exports = ({ fallo }) => {
   const r = express.Router();
-  r.get('/export.xlsx', async (req, res) => {
+  r.get('/export.xlsx', limiteExport, async (req, res) => {
+    if (enCurso >= MAX_SIMULTANEOS) return res.status(429).json({ error: 'Hay otra exportación en curso. Intenta en un momento.' });
+    enCurso++;
     try {
       const todo = req.query.alcance === 'todo';
       // Como ExportarTodoExcel: "Exportar Todo" lleva todo almcat sin filtros, y
@@ -41,6 +48,7 @@ module.exports = ({ fallo }) => {
       res.set('Content-Disposition', `attachment; filename="existencias-${todo ? 'todo' : 'busqueda'}-${fecha}.xlsx"`);
       res.send(Buffer.from(buf));
     } catch (e) { fallo(res, e, 'export'); }
+    finally { enCurso--; }
   });
   return r;
 };

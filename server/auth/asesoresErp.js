@@ -58,4 +58,20 @@ function armarUsuarios(asesores, ocupadas = new Set()) {
   return res;
 }
 
-module.exports = { partirNombre, armarUsuarios };
+/**
+ * Sucursales (con clave de piso) del asesor cuya clave de entrada es `clave`, según los asesores de piso del
+ * ERP de todas las sucursales (solo lectura). [] si no aparece, si la clave es ambigua o si el ERP no responde.
+ */
+async function sucursalesErpDe(clave, { asesoresDe = require('../erp').asesoresPiso, ids = idsConErp() } = {}) {
+  const listas = await Promise.all(ids.map((id) => asesoresDe(id).then((l) => l.map((a) => ({ sucursalId: id, ...a })), () => [])));
+  const hits = armarUsuarios(listas.flat()).filter((u) => u.clave === clave || u.chocoCon === clave);
+  return hits.length === 1 && hits[0].clave === clave ? hits[0].sucursales : [];
+}
+
+function idsConErp() {
+  const config = require('../config');
+  const hosts = JSON.parse(require('fs').readFileSync(config.WS_HOSTS_FILE, 'utf8')).sucursales || {};
+  return Object.entries(hosts).filter(([, s]) => s.acategoriacliente).map(([id]) => Number(id));
+}
+
+module.exports = { partirNombre, armarUsuarios, sucursalesErpDe };

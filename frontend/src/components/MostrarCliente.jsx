@@ -35,7 +35,7 @@ export default function MostrarCliente({ a, sucursal, nombreSucursal, onCerrar }
   return (
     <div className="cust" role="dialog" aria-modal="true" aria-label="Vista para el cliente">
       <header>
-        <img src="/img/logo_nieto.png" alt="Multillantas Nieto" />
+        <img src="img/logo_nieto.png" alt="Multillantas Nieto" />
         <button className="btn" onClick={onCerrar} autoFocus><X />Cerrar</button>
       </header>
       <div className="body">

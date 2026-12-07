@@ -43,7 +43,7 @@ export default function Detalle({ a, cargando, estado, catalogos, onSel, onVenta
             <button className="btn blue" onClick={() => onMostrarCliente(a)}><Presentation />Mostrar al cliente</button>
             {a.ficha && <button className="btn" onClick={() => onVerPdf(`Ficha técnica, ${medida} ${nombre}`, api.urlFicha(a.clave), a.fichaDoc)}><FileText />Ficha técnica</button>}
             <button className="btn" onClick={() => onVentaCaida(a)}><ClipboardX />Venta caída</button>
-            <button className="btn red" onClick={() => onAgregarCot(a)}><FilePlus2 />{enCot(a.clave) ? `En cotización (${enCot(a.clave)}) +1` : 'Agregar a cotización'}</button>
+            {onAgregarCot && <button className="btn red" onClick={() => onAgregarCot(a)}><FilePlus2 />{enCot(a.clave) ? `En cotización (${enCot(a.clave)}) +1` : 'Agregar a cotización'}</button>}
           </div>
         </div>
       </div>

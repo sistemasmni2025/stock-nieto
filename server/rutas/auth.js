@@ -3,6 +3,10 @@ const usuarios = require('../auth/usuarios');
 const sesiones = require('../auth/sesiones');
 const { ponerCookie, borrarCookie } = require('../auth/middleware');
 const { sucursales } = require('../catalogos');
+const { limitar } = require('../limite');
+
+// Por IP (una sucursal comparte IP: el tope alcanza para todo el turno). El bloqueo por cuenta sigue en usuarios.js.
+const limiteLogin = limitar({ max: 30, ventanaMin: 15, mensaje: 'Demasiados intentos de inicio de sesión desde esta red. Espera 15 minutos.' });
 
 const meta = (req) => ({ ip: req.ip, agente: req.get('user-agent') || '' });
 
@@ -22,7 +26,7 @@ module.exports = ({ fallo, requiereSesion }) => {
     };
   }
 
-  r.post('/auth/login', async (req, res) => {
+  r.post('/auth/login', limiteLogin, async (req, res) => {
     try {
       const b = req.body || {};
       const x = await usuarios.iniciarSesion({ clave: b.clave, password: b.password, ...meta(req) });

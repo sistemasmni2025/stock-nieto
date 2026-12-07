@@ -6,6 +6,11 @@ const cot = require('../cotizaciones');
 const { sucursales } = require('../catalogos');
 const { generarPdf } = require('../cotizacionPdf');
 const { enviarCotizacion } = require('../correo');
+const servicios = require('../servicios');
+const { limitar } = require('../limite');
+
+// Por asesor: evita que el remitente corporativo se use para envíos masivos.
+const limiteCorreo = limitar({ max: 60, ventanaMin: 24 * 60, llave: (req) => 'u' + req.sesion.usuario.id, mensaje: 'Llegaste al límite de correos de hoy. Pide ayuda al administrador.' });
 
 module.exports = ({ horaSync, fallo, requiereSesion }) => {
   const r = express.Router();
@@ -14,7 +19,7 @@ module.exports = ({ horaSync, fallo, requiereSesion }) => {
 
   // Datos vivos para el PDF: asesor, marca, MSPN, foto y disponibilidad actual.
   async function extrasPdf(c) {
-    const claves = c.lineas.map(l => l.clave).filter(Boolean);   // los servicios libres no llevan clave
+    const claves = c.lineas.filter(l => l.tipo !== 'servicio').map(l => l.clave).filter(Boolean);   // los servicios no son artículos
     const [asesor, arts, nombre] = await Promise.all([
       // Perfil completo del asesor (puesto, teléfono, extensión, celular, correo) para la firma del PDF.
       usuarios.porId(c.usuarioId).then(u => (u ? { nombreCompleto: u.nombreCompleto, puesto: u.puesto, telefono: u.telefono,
@@ -35,11 +40,19 @@ module.exports = ({ horaSync, fallo, requiereSesion }) => {
   // Clientes y vehículos del ERP de la sucursal activa de la sesión.
   r.get('/erp/clientes', s, exigeSucursal, async (req, res) => {
     try { res.json({ clientes: await erp.buscarClientesERP(sucActiva(req), req.query.q) }); }
-    catch (e) { res.status(502).json({ error: 'No se pudo consultar el ERP de tu sucursal: ' + e.message }); }
+    catch (e) { console.error('[erp-clientes]', e.message); res.status(502).json({ error: 'No se pudo consultar el ERP de tu sucursal. Intenta de nuevo.' }); }
   });
   r.get('/erp/clientes/:clave/vehiculos', s, exigeSucursal, async (req, res) => {
     try { res.json({ vehiculos: await erp.vehiculosCliente(sucActiva(req), req.params.clave) }); }
-    catch (e) { res.status(502).json({ error: 'No se pudo consultar el ERP de tu sucursal: ' + e.message }); }
+    catch (e) { console.error('[erp-vehiculos]', e.message); res.status(502).json({ error: 'No se pudo consultar el ERP de tu sucursal. Intenta de nuevo.' }); }
+  });
+
+  // Catálogo de servicios con los precios de la sucursal activa.
+  r.get('/servicios', s, exigeSucursal, async (req, res) => {
+    try {
+      const suc = (await sucursales()).find(x => x.id === sucActiva(req));
+      res.json({ servicios: servicios.catalogo(suc ? suc.clave : '') });
+    } catch (e) { fallo(res, e, 'servicios'); }
   });
 
   // Vista previa: calcula sin guardar (el navegador solo manda claves, cantidades y servicios libres).
@@ -95,7 +108,7 @@ module.exports = ({ horaSync, fallo, requiereSesion }) => {
     } catch (e) { fallo(res, e, 'pdf-cotizacion'); }
   });
 
-  r.post('/cotizaciones/:id/correo', s, async (req, res) => {
+  r.post('/cotizaciones/:id/correo', s, limiteCorreo, async (req, res) => {
     try {
       const c = await cot.obtener(req.params.id, req.sesion);
       if (!c) return res.status(404).json({ error: 'La cotización no existe' });
@@ -109,6 +122,7 @@ module.exports = ({ horaSync, fallo, requiereSesion }) => {
       const pdf = await generarPdf(c, await extrasPdf(c));
       const r2 = await enviarCotizacion({ para, cotizacion: c, pdf, nota: String((req.body || {}).nota || '').slice(0, 500) });
       await cot.marcarEnviada(c.id);
+      console.log(`[correo] cotización ${c.folio} enviada por ${req.sesion.usuario.clave} a ${para}`);
       res.json(r2);
     } catch (e) {
       if (e.estado) return res.status(e.estado).json({ error: e.message });

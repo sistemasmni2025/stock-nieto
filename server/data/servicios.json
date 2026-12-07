@@ -1,0 +1,1629 @@
+{
+ "origen": "Catalogo de Servicios 260626 (3).xlsx",
+ "servicios": [
+  {
+   "clave": "SP200",
+   "descripcion": "CAMBIO DE CILINDRO RUEDA",
+   "tipo": "servicio",
+   "precios": {
+    "CEL": 301.72,
+    "QRO": 301.72,
+    "GDL": 301.72,
+    "SLP": 271.55,
+    "LEO": 271.55,
+    "TLA": 271.55,
+    "IRC": 271.55,
+    "AGS": 241.38,
+    "IRA": 241.38,
+    "SIL": 241.38,
+    "SJR": 241.38,
+    "VIGA": 241.38,
+    "ALT": 241.38
+   },
+   "area": "Mecánica"
+  },
+  {
+   "clave": "SP201",
+   "descripcion": "CAMBIO DE FRENOS DISCO",
+   "tipo": "servicio",
+   "precios": {
+    "CEL": 454.38,
+    "QRO": 454.38,
+    "GDL": 454.38,
+    "SLP": 408.94,
+    "LEO": 408.94,
+    "TLA": 408.94,
+    "IRC": 408.94,
+    "AGS": 363.5,
+    "IRA": 363.5,
+    "SIL": 363.5,
+    "SJR": 363.5,
+    "VIGA": 363.5,
+    "ALT": 363.5
+   },
+   "area": "Mecánica"
+  },
+  {
+   "clave": "SP202",
+   "descripcion": "CAMBIO DE FRENOS TAMBOR",
+   "tipo": "servicio",
+   "precios": {
+    "CEL": 454.38,
+    "QRO": 454.38,
+    "GDL": 454.38,
+    "SLP": 408.94,
+    "LEO": 408.94,
+    "TLA": 408.94,
+    "IRC": 408.94,
+    "AGS": 363.5,
+    "IRA": 363.5,
+    "SIL": 363.5,
+    "SJR": 363.5,
+    "VIGA": 363.5,
+    "ALT": 363.5
+   },
+   "area": "Mecánica"
+  },
+  {
+   "clave": "SP203",
+   "descripcion": "CAMBIO DE LIQUIDO DE FRENOS",
+   "tipo": "servicio",
+   "precios": {
+    "CEL": 431.03,
+    "QRO": 431.03,
+    "GDL": 431.03,
+    "SLP": 387.93,
+    "LEO": 387.93,
+    "TLA": 387.93,
+    "IRC": 387.93,
+    "AGS": 344.82,
+    "IRA": 344.82,
+    "SIL": 344.82,
+    "SJR": 344.82,
+    "VIGA": 344.82,
+    "ALT": 344.82
+   },
+   "area": "Mecánica"
+  },
+  {
+   "clave": "SP204",
+   "descripcion": "CAMBIO DE REPUESTO DE CALIPER",
+   "tipo": "servicio",
+   "precios": {
+    "CEL": 397.01,
+    "QRO": 397.01,
+    "GDL": 397.01,
+    "SLP": 357.31,
+    "LEO": 357.31,
+    "TLA": 357.31,
+    "IRC": 357.31,
+    "AGS": 317.61,
+    "IRA": 317.61,
+    "SIL": 317.61,
+    "SJR": 317.61,
+    "VIGA": 317.61,
+    "ALT": 317.61
+   },
+   "area": "Mecánica"
+  },
+  {
+   "clave": "SP205",
+   "descripcion": "GENERAL FRENOS",
+   "tipo": "servicio",
+   "precios": {
+    "CEL": 0.0,
+    "QRO": 0.0,
+    "GDL": 0.0,
+    "SLP": 0.0,
+    "LEO": 0.0,
+    "TLA": 0.0,
+    "IRC": 0.0,
+    "AGS": 0.0,
+    "IRA": 0.0,
+    "SIL": 0.0,
+    "SJR": 0.0,
+    "VIGA": 0.0,
+    "ALT": 0.0
+   },
+   "area": "Mecánica"
+  },
+  {
+   "clave": "SP206",
+   "descripcion": "LIMPIEZA Y AJUSTE DE FRENOS",
+   "tipo": "servicio",
+   "precios": {
+    "CEL": 227.19,
+    "QRO": 227.19,
+    "GDL": 227.19,
+    "SLP": 204.47,
+    "LEO": 204.47,
+    "TLA": 204.47,
+    "IRC": 204.47,
+    "AGS": 181.75,
+    "IRA": 181.75,
+    "SIL": 181.75,
+    "SJR": 181.75,
+    "VIGA": 181.75,
+    "ALT": 181.75
+   },
+   "area": "Llantas"
+  },
+  {
+   "clave": "SP207",
+   "descripcion": "RECTIFICADO DE DISCO",
+   "tipo": "servicio",
+   "precios": {
+    "CEL": 114.74,
+    "QRO": 114.74,
+    "GDL": 114.74,
+    "SLP": 103.27,
+    "LEO": 103.27,
+    "TLA": 103.27,
+    "IRC": 103.27,
+    "AGS": 91.79,
+    "IRA": 91.79,
+    "SIL": 91.79,
+    "SJR": 91.79,
+    "VIGA": 91.79,
+    "ALT": 91.79
+   },
+   "area": "Llantas"
+  },
+  {
+   "clave": "SP208",
+   "descripcion": "RECTIFICADO TAMBOR",
+   "tipo": "servicio",
+   "precios": {
+    "CEL": 114.74,
+    "QRO": 114.74,
+    "GDL": 114.74,
+    "SLP": 103.27,
+    "LEO": 103.27,
+    "TLA": 103.27,
+    "IRC": 103.27,
+    "AGS": 91.79,
+    "IRA": 91.79,
+    "SIL": 91.79,
+    "SJR": 91.79,
+    "VIGA": 91.79,
+    "ALT": 91.79
+   },
+   "area": "Llantas"
+  },
+  {
+   "clave": "SP209",
+   "descripcion": "CAMBIO DE FOCO SIMPLE",
+   "tipo": "servicio",
+   "precios": {
+    "CEL": 80.0,
+    "QRO": 80.0,
+    "GDL": 80.0,
+    "SLP": 72.0,
+    "LEO": 72.0,
+    "TLA": 72.0,
+    "IRC": 72.0,
+    "AGS": 64.0,
+    "IRA": 64.0,
+    "SIL": 64.0,
+    "SJR": 64.0,
+    "VIGA": 64.0,
+    "ALT": 64.0
+   },
+   "area": "Llantas"
+  },
+  {
+   "clave": "SP210",
+   "descripcion": "CAMBIO DE LIMPIAPARABIRSAS",
+   "tipo": "servicio",
+   "precios": {
+    "CEL": 114.74,
+    "QRO": 114.74,
+    "GDL": 114.74,
+    "SLP": 103.27,
+    "LEO": 103.27,
+    "TLA": 103.27,
+    "IRC": 103.27,
+    "AGS": 91.79,
+    "IRA": 91.79,
+    "SIL": 91.79,
+    "SJR": 91.79,
+    "VIGA": 91.79,
+    "ALT": 91.79
+   },
+   "area": "Llantas"
+  },
+  {
+   "clave": "SP211",
+   "descripcion": "GENERAL OTROS SERVICIOS",
+   "tipo": "servicio",
+   "precios": {
+    "CEL": 0.0,
+    "QRO": 0.0,
+    "GDL": 0.0,
+    "SLP": 0.0,
+    "LEO": 0.0,
+    "TLA": 0.0,
+    "IRC": 0.0,
+    "AGS": 0.0,
+    "IRA": 0.0,
+    "SIL": 0.0,
+    "SJR": 0.0,
+    "VIGA": 0.0,
+    "ALT": 0.0
+   },
+   "area": "Llantas"
+  },
+  {
+   "clave": "SP212",
+   "descripcion": "REVISION GENERAL VEHICULAR",
+   "tipo": "servicio",
+   "precios": {
+    "CEL": 172.41,
+    "QRO": 172.41,
+    "GDL": 172.41,
+    "SLP": 155.17,
+    "LEO": 155.17,
+    "TLA": 155.17,
+    "IRC": 155.17,
+    "AGS": 137.93,
+    "IRA": 137.93,
+    "SIL": 137.93,
+    "SJR": 137.93,
+    "VIGA": 137.93,
+    "ALT": 137.93
+   },
+   "area": "Llantas"
+  },
+  {
+   "clave": "SP213",
+   "descripcion": "ALINEACION AUTO 1 EJE",
+   "tipo": "servicio",
+   "precios": {
+    "CEL": 484.0,
+    "QRO": 484.0,
+    "GDL": 484.0,
+    "SLP": 435.6,
+    "LEO": 435.6,
+    "TLA": 435.6,
+    "IRC": 435.6,
+    "AGS": 387.2,
+    "IRA": 387.2,
+    "SIL": 387.2,
+    "SJR": 387.2,
+    "VIGA": 387.2,
+    "ALT": 387.2
+   },
+   "area": "Llantas"
+  },
+  {
+   "clave": "SP214",
+   "descripcion": "ALINEACION AUTO 2 EJES",
+   "tipo": "servicio",
+   "precios": {
+    "CEL": 774.4,
+    "QRO": 774.4,
+    "GDL": 774.4,
+    "SLP": 696.96,
+    "LEO": 696.96,
+    "TLA": 696.96,
+    "IRC": 696.96,
+    "AGS": 619.52,
+    "IRA": 619.52,
+    "SIL": 619.52,
+    "SJR": 619.52,
+    "VIGA": 619.52,
+    "ALT": 619.52
+   },
+   "area": "Llantas"
+  },
+  {
+   "clave": "SP215",
+   "descripcion": "ALINEACION CAMION",
+   "tipo": "servicio",
+   "precios": {
+    "CEL": 544.5,
+    "QRO": 544.5,
+    "GDL": 544.5,
+    "SLP": 490.05,
+    "LEO": 490.05,
+    "TLA": 490.05,
+    "IRC": 490.05,
+    "AGS": 435.6,
+    "IRA": 435.6,
+    "SIL": 435.6,
+    "SJR": 435.6,
+    "VIGA": 435.6,
+    "ALT": 435.6
+   },
+   "area": "Llantas"
+  },
+  {
+   "clave": "SP216",
+   "descripcion": "ALINEACION CAMION EJE ADICIONAL",
+   "tipo": "servicio",
+   "precios": {
+    "CEL": 302.5,
+    "QRO": 302.5,
+    "GDL": 302.5,
+    "SLP": 272.25,
+    "LEO": 272.25,
+    "TLA": 272.25,
+    "IRC": 272.25,
+    "AGS": 242.0,
+    "IRA": 242.0,
+    "SIL": 242.0,
+    "SJR": 242.0,
+    "VIGA": 242.0,
+    "ALT": 242.0
+   },
+   "area": "Llantas"
+  },
+  {
+   "clave": "SP217",
+   "descripcion": "BALANCEO AUTO",
+   "tipo": "servicio",
+   "precios": {
+    "CEL": 90.75,
+    "QRO": 90.75,
+    "GDL": 90.75,
+    "SLP": 81.68,
+    "LEO": 81.68,
+    "TLA": 81.68,
+    "IRC": 81.68,
+    "AGS": 72.6,
+    "IRA": 72.6,
+    "SIL": 72.6,
+    "SJR": 72.6,
+    "VIGA": 72.6,
+    "ALT": 72.6
+   },
+   "area": "Llantas"
+  },
+  {
+   "clave": "SP218",
+   "descripcion": "BALANCEO CAMION",
+   "tipo": "servicio",
+   "precios": {
+    "CEL": 181.5,
+    "QRO": 181.5,
+    "GDL": 181.5,
+    "SLP": 163.35,
+    "LEO": 163.35,
+    "TLA": 163.35,
+    "IRC": 163.35,
+    "AGS": 145.2,
+    "IRA": 145.2,
+    "SIL": 145.2,
+    "SJR": 145.2,
+    "VIGA": 145.2,
+    "ALT": 145.2
+   },
+   "area": "Llantas"
+  },
+  {
+   "clave": "SP219",
+   "descripcion": "GENERAL LLANTAS",
+   "tipo": "servicio",
+   "precios": {
+    "CEL": 0.0,
+    "QRO": 0.0,
+    "GDL": 0.0,
+    "SLP": 0.0,
+    "LEO": 0.0,
+    "TLA": 0.0,
+    "IRC": 0.0,
+    "AGS": 0.0,
+    "IRA": 0.0,
+    "SIL": 0.0,
+    "SJR": 0.0,
+    "VIGA": 0.0,
+    "ALT": 0.0
+   },
+   "area": "Llantas"
+  },
+  {
+   "clave": "SP220",
+   "descripcion": "INFLADO NITROGENO",
+   "tipo": "servicio",
+   "precios": {
+    "CEL": 72.6,
+    "QRO": 72.6,
+    "GDL": 72.6,
+    "SLP": 65.34,
+    "LEO": 65.34,
+    "TLA": 65.34,
+    "IRC": 65.34,
+    "AGS": 58.08,
+    "IRA": 58.08,
+    "SIL": 58.08,
+    "SJR": 58.08,
+    "VIGA": 58.08,
+    "ALT": 58.08
+   },
+   "area": "Llantas"
+  },
+  {
+   "clave": "SP221",
+   "descripcion": "MARCAJE DE LLANTA CAMION",
+   "tipo": "servicio",
+   "precios": {
+    "CEL": 103.45,
+    "QRO": 103.45,
+    "GDL": 103.45,
+    "SLP": 93.11,
+    "LEO": 93.11,
+    "TLA": 93.11,
+    "IRC": 93.11,
+    "AGS": 82.76,
+    "IRA": 82.76,
+    "SIL": 82.76,
+    "SJR": 82.76,
+    "VIGA": 82.76,
+    "ALT": 82.76
+   },
+   "area": "Llantas"
+  },
+  {
+   "clave": "SP222",
+   "descripcion": "MONTAJE LLANTA CAMION",
+   "tipo": "servicio",
+   "precios": {
+    "CEL": 181.5,
+    "QRO": 181.5,
+    "GDL": 181.5,
+    "SLP": 163.35,
+    "LEO": 163.35,
+    "TLA": 163.35,
+    "IRC": 163.35,
+    "AGS": 145.2,
+    "IRA": 145.2,
+    "SIL": 145.2,
+    "SJR": 145.2,
+    "VIGA": 145.2,
+    "ALT": 145.2
+   },
+   "area": "Llantas"
+  },
+  {
+   "clave": "SP223",
+   "descripcion": "MONTAJE LLANTA DE AUTO",
+   "tipo": "servicio",
+   "precios": {
+    "CEL": 60.0,
+    "QRO": 60.0,
+    "GDL": 60.0,
+    "SLP": 60.0,
+    "LEO": 60.0,
+    "TLA": 60.0,
+    "IRC": 60.0,
+    "AGS": 60.0,
+    "IRA": 60.0,
+    "SIL": 60.0,
+    "SJR": 60.0,
+    "VIGA": 60.0,
+    "ALT": 60.0
+   },
+   "area": "Llantas"
+  },
+  {
+   "clave": "SP224",
+   "descripcion": "REPARACION DE LLANTA AUTO",
+   "tipo": "servicio",
+   "precios": {
+    "CEL": 217.8,
+    "QRO": 217.8,
+    "GDL": 217.8,
+    "SLP": 196.02,
+    "LEO": 196.02,
+    "TLA": 196.02,
+    "IRC": 196.02,
+    "AGS": 174.24,
+    "IRA": 174.24,
+    "SIL": 174.24,
+    "SJR": 174.24,
+    "VIGA": 174.24,
+    "ALT": 174.24
+   },
+   "area": "Llantas"
+  },
+  {
+   "clave": "SP225",
+   "descripcion": "REPARACION DE LLANTA CAMION",
+   "tipo": "servicio",
+   "precios": {
+    "CEL": 338.8,
+    "QRO": 338.8,
+    "GDL": 338.8,
+    "SLP": 304.92,
+    "LEO": 304.92,
+    "TLA": 304.92,
+    "IRC": 304.92,
+    "AGS": 271.04,
+    "IRA": 271.04,
+    "SIL": 271.04,
+    "SJR": 271.04,
+    "VIGA": 271.04,
+    "ALT": 271.04
+   },
+   "area": "Llantas"
+  },
+  {
+   "clave": "SP226",
+   "descripcion": "ROTACION",
+   "tipo": "servicio",
+   "precios": {
+    "CEL": 146.55,
+    "QRO": 146.55,
+    "GDL": 146.55,
+    "SLP": 131.9,
+    "LEO": 131.9,
+    "TLA": 131.9,
+    "IRC": 131.9,
+    "AGS": 117.24,
+    "IRA": 117.24,
+    "SIL": 117.24,
+    "SJR": 117.24,
+    "VIGA": 117.24,
+    "ALT": 117.24
+   },
+   "area": "Llantas"
+  },
+  {
+   "clave": "SP227",
+   "descripcion": "CAMBIO ANTICONGELANTE",
+   "tipo": "servicio",
+   "precios": {
+    "CEL": 350.0,
+    "QRO": 350.0,
+    "GDL": 350.0,
+    "SLP": 315.0,
+    "LEO": 315.0,
+    "TLA": 315.0,
+    "IRC": 315.0,
+    "AGS": 280.0,
+    "IRA": 280.0,
+    "SIL": 280.0,
+    "SJR": 280.0,
+    "VIGA": 280.0,
+    "ALT": 280.0
+   },
+   "area": "Mecánica"
+  },
+  {
+   "clave": "SP228",
+   "descripcion": "CAMBIO DE ACEITE",
+   "tipo": "servicio",
+   "precios": {
+    "CEL": 284.56,
+    "QRO": 284.56,
+    "GDL": 284.56,
+    "SLP": 256.1,
+    "LEO": 256.1,
+    "TLA": 256.1,
+    "IRC": 256.1,
+    "AGS": 227.65,
+    "IRA": 227.65,
+    "SIL": 227.65,
+    "SJR": 227.65,
+    "VIGA": 227.65,
+    "ALT": 227.65
+   },
+   "area": "Mecánica"
+  },
+  {
+   "clave": "SP229",
+   "descripcion": "CAMBIO DE BANDA POLI V",
+   "tipo": "servicio",
+   "precios": {
+    "CEL": 340.78,
+    "QRO": 340.78,
+    "GDL": 340.78,
+    "SLP": 306.7,
+    "LEO": 306.7,
+    "TLA": 306.7,
+    "IRC": 306.7,
+    "AGS": 272.62,
+    "IRA": 272.62,
+    "SIL": 272.62,
+    "SJR": 272.62,
+    "VIGA": 272.62,
+    "ALT": 272.62
+   },
+   "area": "Mecánica"
+  },
+  {
+   "clave": "SP230",
+   "descripcion": "CAMBIO DE BATERIA",
+   "tipo": "servicio",
+   "precios": {
+    "CEL": 150.0,
+    "QRO": 150.0,
+    "GDL": 150.0,
+    "SLP": 135.0,
+    "LEO": 135.0,
+    "TLA": 135.0,
+    "IRC": 135.0,
+    "AGS": 120.0,
+    "IRA": 120.0,
+    "SIL": 120.0,
+    "SJR": 120.0,
+    "VIGA": 120.0,
+    "ALT": 120.0
+   },
+   "area": "Mecánica"
+  },
+  {
+   "clave": "SP231",
+   "descripcion": "CAMBIO DE FILTRO DE AIRE",
+   "tipo": "servicio",
+   "precios": {
+    "CEL": 114.74,
+    "QRO": 114.74,
+    "GDL": 114.74,
+    "SLP": 103.27,
+    "LEO": 103.27,
+    "TLA": 103.27,
+    "IRC": 103.27,
+    "AGS": 91.79,
+    "IRA": 91.79,
+    "SIL": 91.79,
+    "SJR": 91.79,
+    "VIGA": 91.79,
+    "ALT": 91.79
+   },
+   "area": "Mecánica"
+  },
+  {
+   "clave": "SP232",
+   "descripcion": "CAMBIO DE FILTRO DE GASOLINA",
+   "tipo": "servicio",
+   "precios": {
+    "CEL": 180.0,
+    "QRO": 180.0,
+    "GDL": 180.0,
+    "SLP": 162.0,
+    "LEO": 162.0,
+    "TLA": 162.0,
+    "IRC": 162.0,
+    "AGS": 144.0,
+    "IRA": 144.0,
+    "SIL": 144.0,
+    "SJR": 144.0,
+    "VIGA": 144.0,
+    "ALT": 144.0
+   },
+   "area": "Mecánica"
+  },
+  {
+   "clave": "SP233",
+   "descripcion": "ESCANEO DE VEHICULO",
+   "tipo": "servicio",
+   "precios": {
+    "CEL": 454.38,
+    "QRO": 454.38,
+    "GDL": 454.38,
+    "SLP": 408.94,
+    "LEO": 408.94,
+    "TLA": 408.94,
+    "IRC": 408.94,
+    "AGS": 363.5,
+    "IRA": 363.5,
+    "SIL": 363.5,
+    "SJR": 363.5,
+    "VIGA": 363.5,
+    "ALT": 363.5
+   },
+   "area": "Mecánica"
+  },
+  {
+   "clave": "SP234",
+   "descripcion": "GENERAL MOTOR",
+   "tipo": "servicio",
+   "precios": {
+    "CEL": 0.0,
+    "QRO": 0.0,
+    "GDL": 0.0,
+    "SLP": 0.0,
+    "LEO": 0.0,
+    "TLA": 0.0,
+    "IRC": 0.0,
+    "AGS": 0.0,
+    "IRA": 0.0,
+    "SIL": 0.0,
+    "SJR": 0.0,
+    "VIGA": 0.0,
+    "ALT": 0.0
+   },
+   "area": "Mecánica"
+  },
+  {
+   "clave": "SP235",
+   "descripcion": "LAVADO DE INYECTORES",
+   "tipo": "servicio",
+   "precios": {
+    "CEL": 397.01,
+    "QRO": 397.01,
+    "GDL": 397.01,
+    "SLP": 357.31,
+    "LEO": 357.31,
+    "TLA": 357.31,
+    "IRC": 357.31,
+    "AGS": 317.61,
+    "IRA": 317.61,
+    "SIL": 317.61,
+    "SJR": 317.61,
+    "VIGA": 317.61,
+    "ALT": 317.61
+   },
+   "area": "Mecánica"
+  },
+  {
+   "clave": "SP236",
+   "descripcion": "REVISION DE PUNTOS DE SEGURIDAD",
+   "tipo": "servicio",
+   "precios": {
+    "CEL": 309.8,
+    "QRO": 309.8,
+    "GDL": 309.8,
+    "SLP": 278.82,
+    "LEO": 278.82,
+    "TLA": 278.82,
+    "IRC": 278.82,
+    "AGS": 247.84,
+    "IRA": 247.84,
+    "SIL": 247.84,
+    "SJR": 247.84,
+    "VIGA": 247.84,
+    "ALT": 247.84
+   },
+   "area": "Llantas"
+  },
+  {
+   "clave": "SP239",
+   "descripcion": "GENERAL SUSPENSION",
+   "tipo": "servicio",
+   "precios": {
+    "CEL": 0.0,
+    "QRO": 0.0,
+    "GDL": 0.0,
+    "SLP": 0.0,
+    "LEO": 0.0,
+    "TLA": 0.0,
+    "IRC": 0.0,
+    "AGS": 0.0,
+    "IRA": 0.0,
+    "SIL": 0.0,
+    "SJR": 0.0,
+    "VIGA": 0.0,
+    "ALT": 0.0
+   },
+   "area": "Mecánica"
+  },
+  {
+   "clave": "SP240",
+   "descripcion": "INSTALACION DE AMORTIGUADOR MC-PHERSON",
+   "tipo": "servicio",
+   "precios": {
+    "CEL": 387.93,
+    "QRO": 387.93,
+    "GDL": 387.93,
+    "SLP": 349.14,
+    "LEO": 349.14,
+    "TLA": 349.14,
+    "IRC": 349.14,
+    "AGS": 310.34,
+    "IRA": 310.34,
+    "SIL": 310.34,
+    "SJR": 310.34,
+    "VIGA": 310.34,
+    "ALT": 310.34
+   },
+   "area": "Llantas"
+  },
+  {
+   "clave": "SP241",
+   "descripcion": "INSTALACION DE AMORTIGUADOR TELESCOPICO",
+   "tipo": "servicio",
+   "precios": {
+    "CEL": 301.72,
+    "QRO": 301.72,
+    "GDL": 301.72,
+    "SLP": 271.55,
+    "LEO": 271.55,
+    "TLA": 271.55,
+    "IRC": 271.55,
+    "AGS": 241.38,
+    "IRA": 241.38,
+    "SIL": 241.38,
+    "SJR": 241.38,
+    "VIGA": 241.38,
+    "ALT": 241.38
+   },
+   "area": "Llantas"
+  },
+  {
+   "clave": "SP242",
+   "descripcion": "RELLENO DE NIVELES",
+   "tipo": "servicio",
+   "precios": {
+    "CEL": 258.62,
+    "QRO": 258.62,
+    "GDL": 258.62,
+    "SLP": 232.76,
+    "LEO": 232.76,
+    "TLA": 232.76,
+    "IRC": 232.76,
+    "AGS": 206.9,
+    "IRA": 206.9,
+    "SIL": 206.9,
+    "SJR": 206.9,
+    "VIGA": 206.9,
+    "ALT": 0.0
+   },
+   "area": "Mecánica"
+  },
+  {
+   "clave": "SP243",
+   "descripcion": "LIMPIEZA DE INYECTORES",
+   "tipo": "servicio",
+   "precios": {
+    "CEL": 252.89,
+    "QRO": 252.89,
+    "GDL": 252.89,
+    "SLP": 227.6,
+    "LEO": 227.6,
+    "TLA": 227.6,
+    "IRC": 227.6,
+    "AGS": 202.31,
+    "IRA": 202.31,
+    "SIL": 202.31,
+    "SJR": 202.31,
+    "VIGA": 202.31,
+    "ALT": 0.0
+   },
+   "area": "Mecánica"
+  },
+  {
+   "clave": "SP244",
+   "descripcion": "LAVADO DE CUERPO DE ACELERADOR",
+   "tipo": "servicio",
+   "precios": {
+    "CEL": 301.72,
+    "QRO": 301.72,
+    "GDL": 301.72,
+    "SLP": 271.55,
+    "LEO": 271.55,
+    "TLA": 271.55,
+    "IRC": 271.55,
+    "AGS": 241.38,
+    "IRA": 241.38,
+    "SIL": 241.38,
+    "SJR": 241.38,
+    "VIGA": 241.38,
+    "ALT": 0.0
+   },
+   "area": "Mecánica"
+  },
+  {
+   "clave": "SP245",
+   "descripcion": "CAMBIO DE BUJIAS",
+   "tipo": "servicio",
+   "precios": {
+    "CEL": 454.38,
+    "QRO": 454.38,
+    "GDL": 454.38,
+    "SLP": 408.94,
+    "LEO": 408.94,
+    "TLA": 408.94,
+    "IRC": 408.94,
+    "AGS": 363.5,
+    "IRA": 363.5,
+    "SIL": 363.5,
+    "SJR": 363.5,
+    "VIGA": 363.5,
+    "ALT": 0.0
+   },
+   "area": "Mecánica"
+  },
+  {
+   "clave": "SP246",
+   "descripcion": "REVISION DE PUNTOS DE SEGURIDAD",
+   "tipo": "servicio",
+   "precios": {
+    "CEL": 239.58,
+    "QRO": 239.58,
+    "GDL": 239.58,
+    "SLP": 215.62,
+    "LEO": 215.62,
+    "TLA": 215.62,
+    "IRC": 215.62,
+    "AGS": 191.66,
+    "IRA": 191.66,
+    "SIL": 191.66,
+    "SJR": 191.66,
+    "VIGA": 191.66,
+    "ALT": 0.0
+   },
+   "area": "Mecánica"
+  },
+  {
+   "clave": "SP247",
+   "descripcion": "CAMBIO DE BALATAS DELANTERAS",
+   "tipo": "servicio",
+   "precios": {
+    "CEL": 532.4,
+    "QRO": 532.4,
+    "GDL": 532.4,
+    "SLP": 479.16,
+    "LEO": 479.16,
+    "TLA": 479.16,
+    "IRC": 479.16,
+    "AGS": 425.92,
+    "IRA": 425.92,
+    "SIL": 425.92,
+    "SJR": 425.92,
+    "VIGA": 425.92,
+    "ALT": 0.0
+   },
+   "area": "Mecánica"
+  },
+  {
+   "clave": "SP248",
+   "descripcion": "CAMBIO DE BALATAS TRASERAS",
+   "tipo": "servicio",
+   "precios": {
+    "CEL": 532.4,
+    "QRO": 532.4,
+    "GDL": 532.4,
+    "SLP": 479.16,
+    "LEO": 479.16,
+    "TLA": 479.16,
+    "IRC": 479.16,
+    "AGS": 425.92,
+    "IRA": 425.92,
+    "SIL": 425.92,
+    "SJR": 425.92,
+    "VIGA": 425.92,
+    "ALT": 0.0
+   },
+   "area": "Mecánica"
+  },
+  {
+   "clave": "SP249",
+   "descripcion": "CAMBIO DE FILTRO DE MOTOR",
+   "tipo": "servicio",
+   "precios": {
+    "CEL": 133.1,
+    "QRO": 133.1,
+    "GDL": 133.1,
+    "SLP": 119.79,
+    "LEO": 119.79,
+    "TLA": 119.79,
+    "IRC": 119.79,
+    "AGS": 106.48,
+    "IRA": 106.48,
+    "SIL": 106.48,
+    "SJR": 106.48,
+    "VIGA": 106.48,
+    "ALT": 0.0
+   },
+   "area": "Mecánica"
+  },
+  {
+   "clave": "SP250",
+   "descripcion": "LAVADO DE INYECTOR CON MAQUINA(PZA)",
+   "tipo": "servicio",
+   "precios": {
+    "CEL": 120.0,
+    "QRO": 120.0,
+    "GDL": 120.0,
+    "SLP": 120.0,
+    "LEO": 120.0,
+    "TLA": 120.0,
+    "IRC": 120.0,
+    "AGS": 120.0,
+    "IRA": 120.0,
+    "SIL": 120.0,
+    "SJR": 120.0,
+    "VIGA": 120.0,
+    "ALT": 120.0
+   },
+   "area": "Mecánica"
+  },
+  {
+   "clave": "SP251",
+   "descripcion": "MONTAJE LLANTA AUTO BLINDADO",
+   "tipo": "servicio",
+   "precios": {
+    "CEL": 500.0,
+    "QRO": 500.0,
+    "GDL": 500.0,
+    "SLP": 450.0,
+    "LEO": 450.0,
+    "TLA": 450.0,
+    "IRC": 450.0,
+    "AGS": 400.0,
+    "IRA": 400.0,
+    "SIL": 400.0,
+    "SJR": 400.0,
+    "VIGA": 400.0,
+    "ALT": 400.0
+   },
+   "area": "Mecánica"
+  },
+  {
+   "clave": "SP252",
+   "descripcion": "CAMBIO DE BRAZO AUXILIAR O PITMAN",
+   "tipo": "servicio",
+   "precios": {
+    "CEL": 189.65,
+    "QRO": 189.65,
+    "GDL": 189.65,
+    "SLP": 170.69,
+    "LEO": 170.69,
+    "TLA": 170.69,
+    "IRC": 170.69,
+    "AGS": 151.72,
+    "IRA": 151.72,
+    "SIL": 151.72,
+    "SJR": 151.72,
+    "VIGA": 151.72,
+    "ALT": 151.72
+   },
+   "area": "Mecánica"
+  },
+  {
+   "clave": "SP253",
+   "descripcion": "LAVADO DE CORTESIA",
+   "tipo": "servicio",
+   "precios": {
+    "CEL": 0.01,
+    "QRO": 0.01,
+    "GDL": 0.01,
+    "SLP": 0.01,
+    "LEO": 0.01,
+    "TLA": 0.01,
+    "IRC": 0.01,
+    "AGS": 0.01,
+    "IRA": 0.01,
+    "SIL": 0.01,
+    "SJR": 0.01,
+    "VIGA": 0.01,
+    "ALT": 0.01
+   },
+   "area": "Llantas"
+  },
+  {
+   "clave": "PFACE",
+   "descripcion": "PAQUETE FACEBOOK",
+   "tipo": "paquete",
+   "precios": {
+    "CEL": 893.0,
+    "QRO": 893.0,
+    "GDL": 0.0,
+    "SLP": 0.0,
+    "LEO": 0.0,
+    "TLA": 0.0,
+    "IRC": 0.0,
+    "AGS": 893.0,
+    "IRA": 0.0,
+    "SIL": 0.0,
+    "SJR": 0.0,
+    "VIGA": 0.0,
+    "ALT": 0.0
+   },
+   "incluye": [
+    {
+     "clave": "SP213",
+     "descripcion": "ALINEACION AUTO 1 EJE",
+     "cantidad": 1
+    },
+    {
+     "clave": "SP217",
+     "descripcion": "BALANCEO AUTO",
+     "cantidad": 4
+    },
+    {
+     "clave": "SP220",
+     "descripcion": "INFLADO NITROGENO",
+     "cantidad": 1
+    },
+    {
+     "clave": "SP223",
+     "descripcion": "MONTAJE LLANTA DE AUTO",
+     "cantidad": 4
+    },
+    {
+     "clave": "SP236",
+     "descripcion": "REVISION DE PUNTOS DE SEGURIDAD",
+     "cantidad": 1
+    }
+   ]
+  },
+  {
+   "clave": "PS013",
+   "descripcion": "PAQUETES WEB X4",
+   "tipo": "paquete",
+   "precios": {
+    "CEL": 0.0,
+    "QRO": 0.0,
+    "GDL": 775.86,
+    "SLP": 0.0,
+    "LEO": 0.0,
+    "TLA": 0.0,
+    "IRC": 0.0,
+    "AGS": 0.0,
+    "IRA": 0.0,
+    "SIL": 775.86,
+    "SJR": 0.0,
+    "VIGA": 0.0,
+    "ALT": 0.0
+   },
+   "incluye": []
+  },
+  {
+   "clave": "PS014",
+   "descripcion": "PAQUETES WEB X2",
+   "tipo": "paquete",
+   "precios": {
+    "CEL": 0.0,
+    "QRO": 0.0,
+    "GDL": 603.44,
+    "SLP": 0.0,
+    "LEO": 0.0,
+    "TLA": 0.0,
+    "IRC": 0.0,
+    "AGS": 0.0,
+    "IRA": 0.0,
+    "SIL": 603.44,
+    "SJR": 0.0,
+    "VIGA": 0.0,
+    "ALT": 0.0
+   },
+   "incluye": []
+  },
+  {
+   "clave": "PS050",
+   "descripcion": "SERVICIO MAYOR VEHICULOS COMPACTOS",
+   "tipo": "paquete",
+   "precios": {
+    "CEL": 3388.0,
+    "QRO": 3388.0,
+    "GDL": 3388.0,
+    "SLP": 3049.2,
+    "LEO": 3049.2,
+    "TLA": 3049.2,
+    "IRC": 3049.2,
+    "AGS": 2710.4,
+    "IRA": 2710.4,
+    "SIL": 2710.4,
+    "SJR": 2710.4,
+    "VIGA": 2710.4,
+    "ALT": 2710.4
+   },
+   "incluye": [
+    {
+     "clave": "SP228",
+     "descripcion": "CAMBIO DE ACEITE",
+     "cantidad": 1
+    },
+    {
+     "clave": "SP231",
+     "descripcion": "CAMBIO DE FILTRO DE AIRE",
+     "cantidad": 1
+    },
+    {
+     "clave": "SP232",
+     "descripcion": "CAMBIO DE FILTRO DE GASOLINA",
+     "cantidad": 1
+    },
+    {
+     "clave": "SP236",
+     "descripcion": "REVISION DE PUNTOS DE SEGURIDAD",
+     "cantidad": 1
+    },
+    {
+     "clave": "SP242",
+     "descripcion": "RELLENO DE NIVELES",
+     "cantidad": 1
+    },
+    {
+     "clave": "SP243",
+     "descripcion": "LIMPIEZA DE INYECTORES",
+     "cantidad": 1
+    },
+    {
+     "clave": "SP244",
+     "descripcion": "LAVADO DE CUERPO DE ACELERADOR",
+     "cantidad": 1
+    },
+    {
+     "clave": "SP245",
+     "descripcion": "CAMBIO DE BUJIAS",
+     "cantidad": 1
+    },
+    {
+     "clave": "SP249",
+     "descripcion": "CAMBIO DE FILTRO DE MOTOR",
+     "cantidad": 1
+    },
+    {
+     "clave": "SP253",
+     "descripcion": "LAVADO DE CORTESIA",
+     "cantidad": 1
+    }
+   ]
+  },
+  {
+   "clave": "PS051",
+   "descripcion": "SERVICIO MENOR VEHICULOS COMPACTOS",
+   "tipo": "paquete",
+   "precios": {
+    "CEL": 1287.0,
+    "QRO": 1287.0,
+    "GDL": 1287.0,
+    "SLP": 1158.3,
+    "LEO": 1158.3,
+    "TLA": 1158.3,
+    "IRC": 1158.3,
+    "AGS": 1029.6,
+    "IRA": 1029.6,
+    "SIL": 1029.6,
+    "SJR": 1029.6,
+    "VIGA": 1029.6,
+    "ALT": 1029.6
+   },
+   "incluye": [
+    {
+     "clave": "SP228",
+     "descripcion": "CAMBIO DE ACEITE",
+     "cantidad": 1
+    },
+    {
+     "clave": "SP236",
+     "descripcion": "REVISION DE PUNTOS DE SEGURIDAD",
+     "cantidad": 1
+    },
+    {
+     "clave": "SP249",
+     "descripcion": "CAMBIO DE FILTRO DE MOTOR",
+     "cantidad": 1
+    },
+    {
+     "clave": "SP253",
+     "descripcion": "LAVADO DE CORTESIA",
+     "cantidad": 1
+    }
+   ]
+  },
+  {
+   "clave": "PS052",
+   "descripcion": "SERVICIO MAYOR",
+   "tipo": "paquete",
+   "precios": {
+    "CEL": 3938.0,
+    "QRO": 3938.0,
+    "GDL": 3938.0,
+    "SLP": 3544.2,
+    "LEO": 3544.2,
+    "TLA": 3544.2,
+    "IRC": 3544.2,
+    "AGS": 3150.4,
+    "IRA": 3150.4,
+    "SIL": 3150.4,
+    "SJR": 3150.4,
+    "VIGA": 3150.4,
+    "ALT": 3150.4
+   },
+   "incluye": [
+    {
+     "clave": "SP228",
+     "descripcion": "CAMBIO DE ACEITE",
+     "cantidad": 1
+    },
+    {
+     "clave": "SP231",
+     "descripcion": "CAMBIO DE FILTRO DE AIRE",
+     "cantidad": 1
+    },
+    {
+     "clave": "SP232",
+     "descripcion": "CAMBIO DE FILTRO DE GASOLINA",
+     "cantidad": 1
+    },
+    {
+     "clave": "SP236",
+     "descripcion": "REVISION DE PUNTOS DE SEGURIDAD",
+     "cantidad": 1
+    },
+    {
+     "clave": "SP242",
+     "descripcion": "RELLENO DE NIVELES",
+     "cantidad": 1
+    },
+    {
+     "clave": "SP243",
+     "descripcion": "LIMPIEZA DE INYECTORES",
+     "cantidad": 1
+    },
+    {
+     "clave": "SP245",
+     "descripcion": "CAMBIO DE BUJIAS",
+     "cantidad": 1
+    },
+    {
+     "clave": "SP249",
+     "descripcion": "CAMBIO DE FILTRO DE MOTOR",
+     "cantidad": 1
+    },
+    {
+     "clave": "SP253",
+     "descripcion": "LAVADO DE CORTESIA",
+     "cantidad": 1
+    }
+   ]
+  },
+  {
+   "clave": "PS053",
+   "descripcion": "SERVICIO MENOR",
+   "tipo": "paquete",
+   "precios": {
+    "CEL": 1507.0,
+    "QRO": 1507.0,
+    "GDL": 1507.0,
+    "SLP": 1356.3,
+    "LEO": 1356.3,
+    "TLA": 1356.3,
+    "IRC": 1356.3,
+    "AGS": 1205.6,
+    "IRA": 1205.6,
+    "SIL": 1205.6,
+    "SJR": 1205.6,
+    "VIGA": 1205.6,
+    "ALT": 1205.6
+   },
+   "incluye": [
+    {
+     "clave": "SP228",
+     "descripcion": "CAMBIO DE ACEITE",
+     "cantidad": 1
+    },
+    {
+     "clave": "SP236",
+     "descripcion": "REVISION DE PUNTOS DE SEGURIDAD",
+     "cantidad": 1
+    },
+    {
+     "clave": "SP249",
+     "descripcion": "CAMBIO DE FILTRO DE MOTOR",
+     "cantidad": 1
+    },
+    {
+     "clave": "SP253",
+     "descripcion": "LAVADO DE CORTESIA",
+     "cantidad": 1
+    }
+   ]
+  },
+  {
+   "clave": "PS054",
+   "descripcion": "PAQUETE CARRETERO",
+   "tipo": "paquete",
+   "precios": {
+    "CEL": 1681.9,
+    "QRO": 1681.9,
+    "GDL": 1681.9,
+    "SLP": 1513.71,
+    "LEO": 1513.71,
+    "TLA": 1513.71,
+    "IRC": 1513.71,
+    "AGS": 1345.52,
+    "IRA": 1345.52,
+    "SIL": 1345.52,
+    "SJR": 1345.52,
+    "VIGA": 1345.52,
+    "ALT": 1345.52
+   },
+   "incluye": [
+    {
+     "clave": "SP214",
+     "descripcion": "ALINEACION AUTO 2 EJES",
+     "cantidad": 2
+    },
+    {
+     "clave": "SP217",
+     "descripcion": "BALANCEO AUTO",
+     "cantidad": 4
+    },
+    {
+     "clave": "SP236",
+     "descripcion": "REVISION DE PUNTOS DE SEGURIDAD",
+     "cantidad": 1
+    },
+    {
+     "clave": "SP242",
+     "descripcion": "RELLENO DE NIVELES",
+     "cantidad": 1
+    }
+   ]
+  },
+  {
+   "clave": "PS055",
+   "descripcion": "PAQUETE BALATAS DELANTERAS",
+   "tipo": "paquete",
+   "precios": {
+    "CEL": 1548.8,
+    "QRO": 1548.8,
+    "GDL": 1548.8,
+    "SLP": 1393.92,
+    "LEO": 1393.92,
+    "TLA": 1393.92,
+    "IRC": 1393.92,
+    "AGS": 1239.04,
+    "IRA": 1239.04,
+    "SIL": 1239.04,
+    "SJR": 1239.04,
+    "VIGA": 1239.04,
+    "ALT": 1239.04
+   },
+   "incluye": [
+    {
+     "clave": "SP207",
+     "descripcion": "RECTIFICADO DE DISCO",
+     "cantidad": 2
+    },
+    {
+     "clave": "SP242",
+     "descripcion": "RELLENO DE NIVELES",
+     "cantidad": 1
+    },
+    {
+     "clave": "SP247",
+     "descripcion": "CAMBIO DE BALATAS DELANTERAS",
+     "cantidad": 1
+    },
+    {
+     "clave": "SP253",
+     "descripcion": "LAVADO DE CORTESIA",
+     "cantidad": 1
+    }
+   ]
+  },
+  {
+   "clave": "PS056",
+   "descripcion": "PAQUETE BALATAS TRASERAS",
+   "tipo": "paquete",
+   "precios": {
+    "CEL": 1427.8,
+    "QRO": 1427.8,
+    "GDL": 1427.8,
+    "SLP": 1285.02,
+    "LEO": 1285.02,
+    "TLA": 1285.02,
+    "IRC": 1285.02,
+    "AGS": 1142.24,
+    "IRA": 1142.24,
+    "SIL": 1142.24,
+    "SJR": 1142.24,
+    "VIGA": 1142.24,
+    "ALT": 1142.24
+   },
+   "incluye": [
+    {
+     "clave": "SP208",
+     "descripcion": "RECTIFICADO TAMBOR",
+     "cantidad": 2
+    },
+    {
+     "clave": "SP242",
+     "descripcion": "RELLENO DE NIVELES",
+     "cantidad": 1
+    },
+    {
+     "clave": "SP248",
+     "descripcion": "CAMBIO DE BALATAS TRASERAS",
+     "cantidad": 1
+    },
+    {
+     "clave": "SP253",
+     "descripcion": "LAVADO DE CORTESIA",
+     "cantidad": 1
+    }
+   ]
+  },
+  {
+   "clave": "PS057",
+   "descripcion": "PAQUETE SERVICIOS PARA 2 LLANTAS",
+   "tipo": "paquete",
+   "precios": {
+    "CEL": 785.5,
+    "QRO": 785.5,
+    "GDL": 785.5,
+    "SLP": 706.95,
+    "LEO": 706.95,
+    "TLA": 706.95,
+    "IRC": 706.95,
+    "AGS": 628.4,
+    "IRA": 628.4,
+    "SIL": 628.4,
+    "SJR": 628.4,
+    "VIGA": 628.4,
+    "ALT": 628.4
+   },
+   "incluye": [
+    {
+     "clave": "SP213",
+     "descripcion": "ALINEACION AUTO 1 EJE",
+     "cantidad": 1
+    },
+    {
+     "clave": "SP217",
+     "descripcion": "BALANCEO AUTO",
+     "cantidad": 2
+    },
+    {
+     "clave": "SP220",
+     "descripcion": "INFLADO NITROGENO",
+     "cantidad": 1
+    },
+    {
+     "clave": "SP223",
+     "descripcion": "MONTAJE LLANTA DE AUTO",
+     "cantidad": 2
+    },
+    {
+     "clave": "SP236",
+     "descripcion": "REVISION DE PUNTOS DE SEGURIDAD",
+     "cantidad": 1
+    }
+   ]
+  },
+  {
+   "clave": "PS058",
+   "descripcion": "PAQUETE SERVICIOS PARA 4 LLANTAS",
+   "tipo": "paquete",
+   "precios": {
+    "CEL": 1087.0,
+    "QRO": 1087.0,
+    "GDL": 1087.0,
+    "SLP": 978.3,
+    "LEO": 978.3,
+    "TLA": 978.3,
+    "IRC": 978.3,
+    "AGS": 869.6,
+    "IRA": 869.6,
+    "SIL": 869.6,
+    "SJR": 869.6,
+    "VIGA": 869.6,
+    "ALT": 869.6
+   },
+   "incluye": [
+    {
+     "clave": "SP213",
+     "descripcion": "ALINEACION AUTO 1 EJE",
+     "cantidad": 1
+    },
+    {
+     "clave": "SP217",
+     "descripcion": "BALANCEO AUTO",
+     "cantidad": 4
+    },
+    {
+     "clave": "SP220",
+     "descripcion": "INFLADO NITROGENO",
+     "cantidad": 1
+    },
+    {
+     "clave": "SP223",
+     "descripcion": "MONTAJE LLANTA DE AUTO",
+     "cantidad": 4
+    },
+    {
+     "clave": "SP236",
+     "descripcion": "REVISION DE PUNTOS DE SEGURIDAD",
+     "cantidad": 1
+    }
+   ]
+  }
+ ]
+}

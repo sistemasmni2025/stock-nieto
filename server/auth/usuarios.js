@@ -7,6 +7,8 @@ const config = require('../config');
 const pw = require('./contrasenas');
 const sesiones = require('./sesiones');
 const sistemaWeb = require('./sistemaWeb');
+const asesoresErp = require('./asesoresErp');
+const { sucursales } = require('../catalogos');
 
 // Asesores y gerentes usan la contraseña de Sistema Web; aquí no tienen contraseña propia.
 const esExterno = (f) => config.AUTH_SISTEMAWEB && f.rol !== 'admin';
@@ -50,8 +52,24 @@ async function porId(id) {
 
 async function iniciarSesion({ clave, password, ip = '', agente = '' }) {
   const meta = { clave, ip, agente };
-  const f = await filaPorClave(clave);
+  let f = await filaPorClave(clave);
   const malo = { estado: 401, error: 'Usuario o contraseña incorrectos' };
+  if (!String(password || '')) return malo;   // nunca se manda a Sistema Web una contraseña vacía
+  // Alta automática: asesores de piso del ERP y cuentas de patio (PATIOCEL…) que aún no existen aquí
+  // entran con su contraseña de Sistema Web. Cualquier otro usuario lo da de alta el admin.
+  const cl = txt(clave, 30).toUpperCase();
+  const alta = !f && config.AUTH_SISTEMAWEB && /^[A-Z0-9._-]{3,30}$/.test(cl) ? await sucursalesParaAlta(cl) : [];
+  if (alta.length) {
+    let valida;
+    try { valida = await sistemaWeb.validar(cl, password); }
+    catch (e) {
+      await bitacora('login_fallido', { ...meta, detalle: e.message });
+      return { estado: 503, error: 'No se pudo validar con Sistema Web. Intenta de nuevo en un momento.' };
+    }
+    if (!valida) { await bitacora('login_fallido', { ...meta, detalle: 'alta automática: Sistema Web rechazó' }); return malo; }
+    f = await altaAutomatica(cl, alta, meta);
+    if (f) return entrar(f, meta);
+  }
   if (!f || !f.activo) {
     await pw.verificar(password, await HASH_FICTICIO);
     await bitacora('login_fallido', { ...meta, detalle: f ? 'inactivo' : 'no existe' });
@@ -77,23 +95,56 @@ async function iniciarSesion({ clave, password, ip = '', agente = '' }) {
     valida = await pw.verificar(password, f.password_hash);
   }
   if (!valida) {
-    const n = f.intentos_fallidos + 1;
-    if (n >= MAX_INTENTOS) {
-      await db.escribirLocal(`UPDATE sn_usuario SET intentos_fallidos = 0, bloqueado_hasta = NOW() + INTERVAL ${MIN_BLOQUEO} MINUTE WHERE id = ?`, [f.id]);
-      await bitacora('bloqueo', meta);
-    } else {
-      await db.escribirLocal('UPDATE sn_usuario SET intentos_fallidos = ? WHERE id = ?', [n, f.id]);
-      await bitacora('login_fallido', meta);
-    }
+    // Conteo en la base (atómico): intentos en paralelo no se saltan el bloqueo.
+    await db.escribirLocal('UPDATE sn_usuario SET intentos_fallidos = intentos_fallidos + 1 WHERE id = ?', [f.id]);
+    const b = await db.escribirLocal(`UPDATE sn_usuario SET intentos_fallidos = 0, bloqueado_hasta = NOW() + INTERVAL ${MIN_BLOQUEO} MINUTE
+      WHERE id = ? AND intentos_fallidos >= ?`, [f.id, MAX_INTENTOS]);
+    await bitacora(b.affectedRows ? 'bloqueo' : 'login_fallido', meta);
     return malo;
   }
+  return entrar(f, meta);
+}
+
+async function entrar(f, meta) {
+  meta = { ...meta, usuarioId: f.id };
   await db.escribirLocal('UPDATE sn_usuario SET intentos_fallidos = 0, bloqueado_hasta = NULL WHERE id = ?', [f.id]);
   const sucursales = await sucursalesDe(f.id);
   const sucursalId = sucursales.length === 1 ? sucursales[0].sucursalId : 0;
-  const { token, reemplazada } = await sesiones.crear({ usuarioId: f.id, sucursalId, ip, agente });
+  const { token, reemplazada } = await sesiones.crear({ usuarioId: f.id, sucursalId, ip: meta.ip, agente: meta.agente });
   if (reemplazada) await bitacora('sesion_reemplazada', meta);
   await bitacora('login_ok', meta);
   return { estado: 200, usuario: publico(f, sucursales), token, sucursalId, reemplazada };
+}
+
+const normSuc = (s) => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+
+/** Sucursal de una cuenta de patio: PATIOCEL -> Celaya (clave), PATIOQUERETARO -> Querétaro (nombre). */
+function sucursalDePatio(clave, lista) {
+  const m = /^PATIO[._-]?([A-Z0-9]{2,})$/.exec(clave);
+  if (!m) return null;
+  const x = m[1];
+  const exacta = lista.find(s => normSuc(s.clave) === x || normSuc(s.nombre) === x);
+  if (exacta) return exacta;
+  const prefijo = lista.filter(s => x.length >= 3 && normSuc(s.nombre).startsWith(x));
+  return prefijo.length === 1 ? prefijo[0] : null;   // ambiguo = sin alta automática
+}
+
+/** Sucursales con que se da de alta `clave`, o [] si no es asesor del ERP ni cuenta de patio. */
+async function sucursalesParaAlta(clave) {
+  try {
+    const p = sucursalDePatio(clave, await sucursales());
+    if (p) return [{ sucursalId: p.id, clavePiso: null }];
+    return await asesoresErp.sucursalesErpDe(clave);
+  } catch (e) { console.error('[alta-auto]', e.message); return []; }
+}
+
+// Crea al asesor o patio que Sistema Web ya validó. El admin puede ajustar rol y sucursales en Usuarios.
+async function altaAutomatica(clave, sucs, meta) {
+  const r = await crearUsuario({ clave, nombre: clave, rol: 'asesor', sucursales: sucs }, 0, 'sistemaweb');
+  if (r.estado !== 201 && r.estado !== 409) return null;
+  const f = await filaPorClave(clave);   // 409: otro login simultáneo lo creó primero
+  if (r.estado === 201) await bitacora('alta_automatica', { ...meta, usuarioId: f.id, detalle: `sucursales ${sucs.map(s => s.sucursalId).join(',')}` });
+  return f && f.activo ? f : null;
 }
 
 async function cambiarPassword(usuarioId, actual, nueva, meta = {}) {
@@ -227,4 +278,4 @@ async function asignarTemporalSucursal(sucursalId, adminId, { incluirConContrase
 }
 
 module.exports = { ROLES, MAX_INTENTOS, MIN_BLOQUEO, porId, iniciarSesion, cambiarPassword, asignarTemporal, asignarTemporalSucursal, crearUsuario,
-  actualizarUsuario, listarUsuarios, actualizarPerfil, bitacora, listarBitacora };
+  actualizarUsuario, listarUsuarios, actualizarPerfil, bitacora, listarBitacora, sucursalDePatio };

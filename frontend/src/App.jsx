@@ -188,6 +188,9 @@ export default function App() {
   if (!catalogos) return <div className="empty">Cargando…</div>
 
   const sucActual = catalogos.sucursales.find(s => s.clave === estado.sucursal)
+  // Se cotiza solo viendo la sucursal de la sesión: la cotización usa sus precios, no los de la sucursal consultada.
+  const sucSesion = yo?.sucursales.find(x => x.sucursalId === yo.sucursalId)
+  const otraSuc = sucSesion?.clave && sucSesion.clave !== estado.sucursal ? sucSesion : null
   const encabezado = (
     <Encabezado sincronizado={sincronizado} errorSync={!!error} vista={estado.vista} onVista={cambiarVista}
       piezasCot={cotiz.piezas} onCotizacion={() => cambiarVista('cotizador')}
@@ -227,7 +230,7 @@ export default function App() {
                   sel={sel} setSel={setSel} detalle={detalle} cargandoDetalle={cargandoDetalle}
                   mostrarSinExist={mostrarSinExist} setMostrarSinExist={setMostrarSinExist}
                   paginador={paginador} onVentaCaida={setVc} onMostrarCliente={setCliente}
-                  onVerPdf={verPdf} onAgregarCot={agregarCot} enCot={cotiz.enCotizacion}
+                  onVerPdf={verPdf} onAgregarCot={otraSuc ? null : agregarCot} sucCotiza={otraSuc} enCot={cotiz.enCotizacion}
                   onVerImagenes={(titulo, imagenes) => setVisor({ tipo: 'img', titulo, imagenes })} />
                 : <Inventario resultado={resultado} estado={estado} catalogos={catalogos}
                   paginador={paginador} onVentaCaida={setVc} onVerPdf={verPdf}

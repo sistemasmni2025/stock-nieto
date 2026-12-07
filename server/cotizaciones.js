@@ -12,6 +12,7 @@ const db = require('./db');
 const erp = require('./erp');
 const { buscarArticulos } = require('./articulos');
 const { CATEGORIAS, sucursales } = require('./catalogos');
+const servicios = require('./servicios');
 
 const CREDITOS = [0, 8, 15, 30, 45, 60, 90, 120];
 const MAX_PARTIDAS = 50;
@@ -36,7 +37,8 @@ function limpiarPartida(p = {}) {
   const tipo = TIPOS.includes(p.tipo) ? p.tipo : 'llanta';
   const cantidad = parseInt(p.cantidad, 10);
   if (tipo === 'servicio') {
-    return { tipo, descripcion: txt(p.descripcion, 100), cantidad, precio: Math.round((Number(p.precio) || 0) * 100) / 100 };
+    const clave = txt(p.clave, 7).toUpperCase();   // del catálogo de servicios; vacía en un servicio libre
+    return { tipo, ...(clave && { clave }), descripcion: txt(p.descripcion, 100), cantidad, precio: Math.round((Number(p.precio) || 0) * 100) / 100 };
   }
   return { tipo, clave: txt(p.clave, 7).toUpperCase(), cantidad };
 }
@@ -77,7 +79,8 @@ function validarEncabezado(b = {}) {
 
 /**
  * Calcula partidas y totales. Las claves repetidas se suman en una sola partida;
- * los servicios libres entran con el precio (sin IVA) que escribió el asesor.
+ * los servicios del catálogo toman el precio de la sucursal; los libres (o de precio abierto),
+ * el precio (sin IVA) que escribió el asesor.
  */
 async function calcular({ partidas, categoria, diasCredito, sucursal }) {
   const articulos = partidas.filter(p => p.tipo !== 'servicio');
@@ -100,10 +103,12 @@ async function calcular({ partidas, categoria, diasCredito, sucursal }) {
     });
   });
   partidas.filter(p => p.tipo === 'servicio').forEach(p => {
-    const iva = r2(p.precio * 0.16);
-    lineas.push({ tipo: 'servicio', clave: '', descripcion: p.descripcion, cantidad: p.cantidad,
-      precio: { lista: p.precio, descuento: 0, promocion: 0, nc: 0, ncinf: 0, pventa: p.precio, iva, pneto: r2(p.precio + iva), usd: false },
-      importe: r2((p.precio + iva) * p.cantidad) });
+    const cat = p.clave ? servicios.precioDe(p.clave, sucursal) : null;
+    const precio = cat ? cat.precio : p.precio;
+    const iva = r2(precio * 0.16);
+    lineas.push({ tipo: 'servicio', clave: p.clave || '', descripcion: cat ? cat.descripcion : p.descripcion, cantidad: p.cantidad,
+      precio: { lista: precio, descuento: 0, promocion: 0, nc: 0, ncinf: 0, pventa: precio, iva, pneto: r2(precio + iva), usd: false },
+      importe: r2((precio + iva) * p.cantidad) });
   });
   const subtotal = r2(lineas.reduce((s, l) => s + l.precio.pventa * l.cantidad, 0));
   const iva = r2(lineas.reduce((s, l) => s + l.precio.iva * l.cantidad, 0));
@@ -120,10 +125,16 @@ async function condicionesAutorizadas(d, sesion, sucursalId = sesion.sucursalId)
   let erpCat = 1, erpCred = 0, fuente = 'mostrador';
   if (d.cliente.clave) {
     const c = await erp.categoriaCliente(sucursalId, d.cliente.clave, { sinRespaldo: true });   // null = no registrado en esta sucursal
-    if (c) { erpCat = c.categoria; erpCred = c.diasCredito; fuente = 'erp'; }
+    // El nombre debe ser el de ESA clave en el ERP: si no, las condiciones de un cliente se darían a otro.
+    const delErp = c && await erp.buscarClientesERP(sucursalId, d.cliente.nombre).then(l => l.some(x => x.clave === d.cliente.clave), () => false);
+    if (delErp) { erpCat = c.categoria; erpCred = c.diasCredito; fuente = 'erp'; }
   }
-  const especiales = d.categoria !== erpCat || d.diasCredito !== erpCred;
-  if (especiales && !d.motivoCondiciones) {
+  // Un servicio sin precio de catálogo en la sucursal lleva precio del asesor: también lo autoriza el gerente.
+  const precioLibre = d.partidas.some(p => p.tipo === 'servicio' && !(p.clave && servicios.precioDe(p.clave, suc.clave)));
+  const distintas = d.categoria !== erpCat || d.diasCredito !== erpCred;
+  const especiales = distintas || precioLibre;
+  if (precioLibre && !d.motivoCondiciones) d.motivoCondiciones = 'Servicio con precio fuera de catálogo';
+  if (distintas && !d.motivoCondiciones) {
     return { error: { condiciones: 'Las condiciones no coinciden con las del ERP de tu sucursal. Escribe el motivo para solicitarlas como condiciones especiales.' } };
   }
   const acceso = sesion.usuario.sucursales.find(s => s.sucursalId === sucursalId) || {};

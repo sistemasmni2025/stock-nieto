@@ -10,6 +10,18 @@ const db = require('./db');
 
 const app = express();
 app.disable('x-powered-by');
+
+// Encabezados de seguridad (los PDF se muestran como blob: en un iframe propio; las fuentes vienen de Google Fonts).
+const CSP = ["default-src 'self'", "img-src 'self' data: blob:", "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+  "font-src 'self' https://fonts.gstatic.com", "frame-src 'self' blob:", "object-src 'none'", "base-uri 'self'",
+  "form-action 'self'", "frame-ancestors 'self'"].join('; ');
+app.use((req, res, next) => {
+  res.set({ 'Content-Security-Policy': CSP, 'X-Content-Type-Options': 'nosniff', 'X-Frame-Options': 'SAMEORIGIN',
+    'Referrer-Policy': 'same-origin', 'Permissions-Policy': 'camera=(), microphone=(), geolocation=()' });
+  if (config.COOKIE_SEGURA) res.set('Strict-Transport-Security', 'max-age=31536000');
+  if (req.path.startsWith('/api/')) res.set('Cache-Control', 'no-store');
+  next();
+});
 app.use(express.json({ limit: '50kb' }));
 
 // Sesión por cookie: el inventario es público; el cotizador y la administración exigen sesión.
@@ -27,7 +39,7 @@ function fallo(res, error, donde) {
 app.get('/api/salud', async (req, res) => {
   try {
     await db.leer('SELECT 1 AS ok');
-    res.json({ ok: true, base: config.DB_READ_DB, sincronizado: horaSync() });
+    res.json({ ok: true, sincronizado: horaSync() });
   } catch (e) { fallo(res, e, 'salud'); }
 });
 
