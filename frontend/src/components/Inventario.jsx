@@ -1,5 +1,5 @@
-import { useState } from 'react'
-import { ChevronDown, ClipboardX, FileText, Repeat } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
+import { Boxes, ChevronDown, ClipboardX, FileText, Repeat } from 'lucide-react'
 import { api, dinero } from '../api'
 import { PreciosPara } from './Mostrador'
 import { Foto, StatusPill, statusClase, titulo, verCodigo } from './comun'
@@ -10,8 +10,34 @@ function nivel(q, max) {
   return r > 0.66 ? 'h3' : r > 0.33 ? 'h2' : 'h1'
 }
 
-// Renglón del desglose: si trae cantidad se resalta para ubicarlo de un vistazo.
-const Rr = ({ t, n }) => <div className={'rr' + (n ? ' hay' : '')}><span>{t}</span><b>{n}</b></div>
+const COLS_PROCESO = [['stock', 'Existencia'], ['ov', 'Orden de venta'], ['os', 'Orden servicio'], ['virtual', 'Virtual'], ['evidencias', 'Evidencias'], ['recepcion', 'Proceso recepción']]
+
+// Ventana "En proceso" del panel viejo: todas las sucursales, resaltando lo que trae cantidad.
+function Proceso({ a, reservas, error, onCerrar }) {
+  const ref = useRef(null)
+  const { medida, nombre } = titulo(a)
+  const mitad = Math.ceil((reservas?.length || 0) / 2)
+  useEffect(() => { ref.current?.showModal() }, [])
+  return (
+    <dialog ref={ref} className="modal proceso" onClose={onCerrar} aria-labelledby="proc-t">
+      <div className="mh"><h2 id="proc-t">En proceso</h2><p>{medida} {nombre} ({a.clave})</p></div>
+      <div className="proc-w">
+        {reservas
+          // Dos bloques lado a lado para que quepan todas sin desplazarse.
+          ? [reservas.slice(0, mitad), reservas.slice(mitad)].map((bloque, i) => (
+            <table key={i}>
+              <thead><tr><th scope="col">Sucursal</th>{COLS_PROCESO.map(([k, t]) => <th key={k} scope="col">{t}</th>)}</tr></thead>
+              <tbody>{bloque.map(r => (
+                <tr key={r.sucursal}><th scope="row">{r.nombre}</th>{COLS_PROCESO.map(([k]) => <td key={k} className={r[k] ? (k === 'stock' ? 'exi' : 'hay') : ''}>{r[k]}</td>)}</tr>
+              ))}</tbody>
+            </table>))
+          : error ? <p className="d-meta">No se pudo cargar el desglose. Cierra y vuelve a abrir la llanta para reintentar.</p>
+            : <div className="skel" style={{ height: 300 }} />}
+      </div>
+      <div className="mf"><button className="btn" onClick={() => ref.current?.close()}>Cerrar</button></div>
+    </dialog>
+  )
+}
 
 // Columnas del grid del panel viejo (Grupo, N. Parte, precios, En proceso).
 // Los precios son los de la categoría y crédito elegidos en Mostrador.
@@ -41,6 +67,8 @@ function Tarjeta({ a, estado, catalogos, max, desact, onBuscar, onVentaCaida, on
   const [det, setDet] = useState(null)
   const [error, setError] = useState(false)
   const [abierta, setAbierta] = useState(false)
+  const [verProceso, setVerProceso] = useState(false)
+  const conProceso = a.enProceso > 0 || a.porRecibir > 0
   const { medida, nombre } = titulo(a)
   // Clic en cualquier parte de la tarjeta la abre o la cierra (menos en botones).
   const alternar = (e) => {
@@ -49,10 +77,10 @@ function Tarjeta({ a, estado, catalogos, max, desact, onBuscar, onVentaCaida, on
     e.preventDefault()
     const abrir = !abierta
     setAbierta(abrir)
-    if (abrir && !det) api.detalle(a.clave, { categ: estado.categ, cred: estado.cred }).then(setDet).catch(() => setError(true))
+    if (abrir && !det) { setError(false); api.detalle(a.clave, { categ: estado.categ, cred: estado.cred }).then(setDet).catch(() => setError(true)) }
   }
-  const conMov = (det?.reservas || []).filter(r => r.stock || r.ov || r.os || r.virtual || r.evidencias || r.recepcion)
   return (
+    <>
     <details className={'icard ' + statusClase(a.status)} open={abierta} onClick={alternar}>
       <summary>
         <Foto src={a.imagen} />
@@ -70,7 +98,7 @@ function Tarjeta({ a, estado, catalogos, max, desact, onBuscar, onVentaCaida, on
             })}
           </div>
           <div className="trow">
-            <span className="lbl">En proceso {a.enProceso}, por recibir {a.porRecibir}</span>
+            <span className={'lbl' + (conProceso ? ' hay' : '')}>En proceso {a.enProceso}, por recibir {a.porRecibir}</span>
             {a.michelinDisponible && a.michelin && <>
               <span className={'tl bod ' + (a.michelin.m05 ? 'h1' : '')} title="Inventario Michelin M5"><small>Mich M5</small><b>{a.michelin.m05}</b></span>
               <span className={'tl bod ' + (a.michelin.m21 ? 'h1' : '')} title="Inventario Michelin M21"><small>Mich M21</small><b>{a.michelin.m21}</b></span>
@@ -82,31 +110,15 @@ function Tarjeta({ a, estado, catalogos, max, desact, onBuscar, onVentaCaida, on
         <Datos a={a} />
       </summary>
       <div className="ibody">
-        <div>
-          <h4>Desglose de reservas por sucursal</h4>
-          {error ? <span className="d-meta">No se pudo cargar el desglose.</span>
-            : !det ? <div className="skel" style={{ height: 90 }} />
-              : conMov.length === 0 ? <span className="d-meta">Sin existencia ni movimientos.</span>
-                : <div className="res">{conMov.map(r => (
-                  <div key={r.sucursal} className="rc">
-                    <div className="rt"><span>{r.nombre}</span><span className={r.stock ? 'hay' : ''}>{r.stock} exist.</span></div>
-                    <Rr t="Orden de venta" n={r.ov} />
-                    <Rr t="Orden servicio" n={r.os} />
-                    <Rr t="Virtual" n={r.virtual} />
-                    <Rr t="Evidencias" n={r.evidencias} />
-                    <Rr t="Proceso de recepción" n={r.recepcion} />
-                  </div>))}</div>}
-        </div>
-        <div>
-          <h4>Acciones</h4>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 8, alignItems: 'flex-start' }}>
-            {det?.fichaDoc && <button className="btn" onClick={() => onVerPdf(`Ficha técnica, ${medida} ${nombre}`, api.urlFicha(a.clave), det.fichaDoc)}><FileText />Ficha técnica</button>}
-            {a.sustituto && <button className="btn" onClick={() => onBuscar(a.sustituto)}><Repeat />Ver sustituto {a.sustituto}</button>}
-            <button className="btn" onClick={() => onVentaCaida(a)}><ClipboardX />Registrar venta caída</button>
-          </div>
-        </div>
+        {conProceso && <button className="btn blue" onClick={() => setVerProceso(true)}><Boxes />Proceso</button>}
+        {det?.fichaDoc && <button className="btn" onClick={() => onVerPdf(`Ficha técnica, ${medida} ${nombre}`, api.urlFicha(a.clave), det.fichaDoc)}><FileText />Ficha técnica</button>}
+        {a.sustituto && <button className="btn" onClick={() => onBuscar(a.sustituto)}><Repeat />Ver sustituto {a.sustituto}</button>}
+        <button className="btn" onClick={() => onVentaCaida(a)}><ClipboardX />Registrar venta caída</button>
       </div>
     </details>
+    {/* Fuera de <details>: un clic en la ventana no debe cerrar la tarjeta. */}
+    {verProceso && <Proceso a={a} reservas={det?.reservas} error={error} onCerrar={() => setVerProceso(false)} />}
+    </>
   )
 }
 
